@@ -7,13 +7,12 @@
  *
  * Boş bırakıldığında uygulama tamamen cihaz içi (LocalStorage) olarak sorunsuz çalışır.
  */
-window.OKUDUM_FIREBASE_CONFIG = null;
-
-// Örnek:
-// window.OKUDUM_FIREBASE_CONFIG = {
-//   apiKey: "...",
-//   authDomain: "...",
-//   projectId: "...",
-//   appId: "...",
-//   databaseId: "(default)" // Android firebase_applet_config.xml içindeki firestore_database_id
-// };
+window.OKUDUM_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCVeHoB0JgOii9uboyZwstRkodca5EvZ5k",
+  authDomain: "gen-lang-client-0373387260.firebaseapp.com",
+  projectId: "gen-lang-client-0373387260",
+  storageBucket: "gen-lang-client-0373387260.firebasestorage.app",
+  messagingSenderId: "919801736442",
+  appId: "1:919801736442:web:8d2d6c99d7c5c00ea0ad43",
+  databaseId: "ai-studio-android-okudum-47e4cb04-df52-44ac-a98a-496480cc2407"
+};
