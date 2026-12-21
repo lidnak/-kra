@@ -128,6 +128,9 @@ const firebaseBridge = new FirebaseSyncBridge(
       showToast(`Hoş geldiniz, ${user.displayName || 'Okuyucu'}`);
     }
     renderApp();
+  },
+  (err) => {
+    showToast(err?.message || 'Firebase bağlantı hatası.');
   }
 );
 
