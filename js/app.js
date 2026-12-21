@@ -1132,7 +1132,6 @@ function openSettingsSheet() {
         ` : `
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             ${fbCfg ? `<button class="pill-btn pill-btn-primary" id="fb-signin-btn" style="flex:1;">Google ile Giriş Yap</button>` : ''}
-            <button class="pill-btn pill-btn-soft" id="fb-config-btn" style="flex:1;">${fbCfg ? 'Firebase Ayarını Düzenle' : 'Firebase Bağla'}</button>
           </div>
         `}
       </div>
@@ -1165,8 +1164,8 @@ function openSettingsSheet() {
     });
     sheetRoot.querySelector('#fb-signin-btn')?.addEventListener('click', async () => {
       try {
-        await firebaseBridge.signInWithGoogle();
-        closeSheet();
+        const mode = await firebaseBridge.signInWithGoogle();
+        if (mode !== 'redirect') closeSheet();
       } catch (err) {
         showToast(err.message || 'Giriş yapılamadı.');
       }
@@ -1175,46 +1174,8 @@ function openSettingsSheet() {
       await firebaseBridge.signOut();
       draw();
     });
-    sheetRoot.querySelector('#fb-config-btn')?.addEventListener('click', openFirebaseConfigSheet);
   };
   draw();
-}
-
-function openFirebaseConfigSheet() {
-  const existing = loadFirebaseConfig();
-  sheetRoot.innerHTML = `
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h2>Firebase Web Bağlantısı</h2>
-        <button class="icon-btn" id="sheet-x">✕</button>
-      </div>
-      <p class="sheet-sub">Firebase Console → Project Settings → Web app bölümündeki JSON yapılandırmasını yapıştırın (Android ile aynı proje).</p>
-      <textarea class="textarea-input" id="fb-json-input" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"...","databaseId":"(default)"}'>${existing ? escapeHtml(JSON.stringify(existing, null, 2)) : ''}</textarea>
-      <div style="display:flex;gap:8px;">
-        <button class="pill-btn pill-btn-soft" id="fb-clear-btn">Temizle</button>
-        <button class="pill-btn pill-btn-primary" id="fb-save-btn" style="flex:1;">Kaydet ve Bağlan</button>
-      </div>
-    </div>
-  `;
-  sheetRoot.querySelector('#sheet-x')?.addEventListener('click', closeSheet);
-  sheetRoot.querySelector('#fb-clear-btn')?.addEventListener('click', () => {
-    saveFirebaseConfig(null);
-    showToast('Firebase ayarı kaldırıldı.');
-    openSettingsSheet();
-  });
-  sheetRoot.querySelector('#fb-save-btn')?.addEventListener('click', async () => {
-    try {
-      const parsed = JSON.parse(sheetRoot.querySelector('#fb-json-input').value.trim());
-      if (!parsed.apiKey || !parsed.projectId) throw new Error('apiKey ve projectId gerekli.');
-      saveFirebaseConfig(parsed);
-      await firebaseBridge.init();
-      showToast('Firebase yapılandırıldı! Şimdi Google ile giriş yapabilirsiniz.');
-      openSettingsSheet();
-    } catch (err) {
-      showToast(err.message || 'Geçersiz JSON.');
-    }
-  });
 }
 
 // ==================== BOOT ====================
