@@ -1536,16 +1536,9 @@ function openSettingsSheet() {
     const cfg = state.customization;
     const fbCfg = loadFirebaseConfig();
     const isDark = document.body.classList.contains('theme-dark');
-    const selectedTone = cfg.secondaryTone || 'MINT';
-    const tones = [
-      { id: 'NONE', label: 'Kapalı', swatch: isDark ? '#F5F5F5' : '#141414', check: isDark ? '#141414' : '#FFFFFF' },
-      { id: 'ROSE', label: 'Gül', swatch: isDark ? '#2B1F24' : '#F3DCE5', check: isDark ? '#F8EAF0' : '#1C1317' },
-      { id: 'MINT', label: 'Nane', swatch: isDark ? '#1B2823' : '#DCEFE6', check: isDark ? '#E7F5EE' : '#111F19' },
-      { id: 'SKY', label: 'Gökyüzü', swatch: isDark ? '#1B2430' : '#DCE9F6', check: isDark ? '#E8F1FA' : '#121B26' }
-    ];
     const gradPreview = isDark
-      ? 'linear-gradient(135deg, #162238, #0D1422, #121C2E)'
-      : 'linear-gradient(135deg, #FCE7F3, #FFFFFF, #FDF2F8)';
+      ? 'linear-gradient(135deg, #000004, #15206E, #000003)'
+      : 'linear-gradient(135deg, #FFF6F5, #FFA6A3, #FFF7F6)';
 
     sheetRoot.classList.remove('hidden');
     sheetRoot.innerHTML = `
@@ -1562,25 +1555,11 @@ function openSettingsSheet() {
           <button class="settings-seg-btn ${cfg.themeMode === 'DARK' ? 'is-active' : ''}" data-theme-mode="DARK">Koyu</button>
         </div>
 
-        <div style="font-size:14px;font-weight:700;margin:18px 0 2px;">Kutu Rengi</div>
-        <div style="font-size:12px;font-weight:500;color:var(--muted-text);margin-bottom:12px;">Kart ve sekme arkaplan tonunu seçin</div>
-        <div class="tone-grid">
-          ${tones.map((t) => {
-            const active = selectedTone === t.id;
-            return `
-              <button class="tone-tile ${active ? 'is-selected' : ''}" data-tone="${t.id}">
-                <span class="tone-swatch" style="background:${t.swatch};color:${t.check};">${active ? '✓' : ''}</span>
-                <span class="tone-label">${t.label}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="grad-pill-row" id="set-grad-toggle" role="switch" aria-checked="${cfg.gradientEnabled}">
+        <div class="grad-pill-row" id="set-grad-toggle" role="switch" aria-checked="${cfg.gradientEnabled}" style="margin-top:16px;">
           <span class="grad-preview-dot" style="background:${gradPreview};"></span>
           <div style="flex:1;min-width:0;">
-            <div style="font-size:15px;font-weight:700;color:var(--on-card-primary);">Gradyen Arkaplan</div>
-            <div style="font-size:12px;color:var(--on-card-muted);">${cfg.gradientEnabled ? 'Açık · Yumuşak renk geçişi' : 'Kapalı · Düz arkaplan'}</div>
+            <div style="font-size:15px;font-weight:700;color:var(--on-card-primary, var(--primary-text));">Gradyen Arkaplan</div>
+            <div style="font-size:12px;color:var(--on-card-muted, var(--muted-text));">${cfg.gradientEnabled ? 'Açık · Yumuşak renk geçişi' : 'Kapalı · Düz arkaplan'}</div>
           </div>
           <div class="switch-track ${cfg.gradientEnabled ? 'is-on' : ''}"><div class="switch-thumb"></div></div>
         </div>
@@ -1607,14 +1586,6 @@ function openSettingsSheet() {
     sheetRoot.querySelectorAll('[data-theme-mode]').forEach((b) => {
       b.addEventListener('click', () => {
         state.customization.themeMode = b.getAttribute('data-theme-mode');
-        saveCustomization(state.customization);
-        applyCustomizationToDom(state.customization);
-        draw();
-      });
-    });
-    sheetRoot.querySelectorAll('[data-tone]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.customization.secondaryTone = b.getAttribute('data-tone');
         saveCustomization(state.customization);
         applyCustomizationToDom(state.customization);
         draw();
