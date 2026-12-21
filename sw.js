@@ -1,4 +1,4 @@
-const CACHE_NAME = 'okudum-web-v5';
+const CACHE_NAME = 'okudum-web-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
