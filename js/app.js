@@ -75,7 +75,12 @@ const ICONS = {
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
-  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  moreVert: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
+  dragHandle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="9.5" x2="19" y2="9.5"/><line x1="5" y1="14.5" x2="19" y2="14.5"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>',
+  tune: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>'
 };
 
 const WEEKDAY_INITIALS_TR = ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'];
@@ -473,16 +478,14 @@ function renderHome() {
       <section class="empty-state">
         <div class="empty-icon">${ICONS.book}</div>
         <h2>Henüz takibiniz yok</h2>
-        <p>Tek kişilik veya toplu okuma takibi oluşturun ya da hazır Cevşen / Kur'an şablonlarından biriyle hemen başlayın.</p>
+        <p>Sağ alttaki + butonuna dokunarak tek kişilik veya toplu takip oluşturun.</p>
         <div class="quick-preset-row">
-          <button class="pill-btn pill-btn-primary" id="quick-cevsen-btn">Cevşen Başlat</button>
-          <button class="pill-btn pill-btn-soft" id="quick-quran-btn">Kur'an Başlat</button>
-          <button class="pill-btn pill-btn-soft" id="quick-custom-btn">Özel Takip</button>
+          <button class="pill-btn pill-btn-primary" id="quick-custom-btn">Yeni takip ekle</button>
         </div>
       </section>
     `;
   } else {
-    listHtml = `<div class="content-stack">`;
+    listHtml = `<div class="content-stack" id="home-tracker-list">`;
     items.forEach(({ kind, id, item }, idx) => {
       if (kind === 'group') {
         const g = item;
@@ -494,11 +497,21 @@ function renderHome() {
         const rangeText = groupTargetTextForDate(g, today, uid);
         const unit = groupDisplayUnit(g);
         const guide = buildGuideForGroup(g, today, uid);
+        const isSingle = totalSlots <= 1 && (g.memberUids?.length || 1) <= 1;
         const badge = myDone
-          ? 'Okudum'
-          : (totalSlots <= 1 ? 'Tek Kişilik' : (isGroupFlexible(g) ? `${groupTargetDays(g)} Gün` : `${totalSlots} Kişi`));
+          ? 'Okudun'
+          : (isSingle ? 'Tek Kişilik' : (isGroupFlexible(g) ? `Esnek · ${groupTargetDays(g)} gün` : `${totalSlots} Kişi`));
         const ringLabel = `${doneUids.size}/${totalSlots}`;
         const frac = totalSlots > 0 ? (doneUids.size / totalSlots) : 0;
+
+        let subtitle = `${rangeText} ${unit} · ${doneUids.size}/${totalSlots} okudu`;
+        if (guide) {
+          if (guide.kind === 'CEVSEN') {
+            subtitle = `${guide.assignmentHeadline} · Cevşen-ül Kebir`;
+          } else if (guide.kind === 'QURAN' && guide.mushafPageRange) {
+            subtitle = `${guide.assignmentHeadline} · ${guide.mushafPageRange}`;
+          }
+        }
 
         listHtml += `
           <article class="tracker-card ${cardIsGreen ? 'is-completed' : ''}" data-open-kind="group" data-open-id="${g.id}">
@@ -508,16 +521,17 @@ function renderHome() {
                 <h3 class="tracker-title">${escapeHtml(groupDisplayTitle(g))}</h3>
                 <span class="tracker-badge">${escapeHtml(badge)}</span>
               </div>
-              <p class="tracker-sub">${escapeHtml(`${rangeText} ${unit}`)}${totalSlots > 1 ? ` · ${doneUids.size}/${totalSlots} okudu` : ''}</p>
+              <p class="tracker-sub">${escapeHtml(subtitle)}</p>
             </div>
-            <div class="tracker-actions">
-              ${guide ? `<button class="book-shortcut-btn" data-quick-read-group="${g.id}" aria-label="Okumayı aç" title="Okumayı aç">${ICONS.book}</button>` : ''}
-              ${items.length > 1 ? `
-                <div class="reorder-arrows">
-                  ${idx > 0 ? `<button class="mini-arrow-btn" data-move-id="${id}" data-move-dir="-1" aria-label="Yukarı taşı">↑</button>` : ''}
-                  ${idx < items.length - 1 ? `<button class="mini-arrow-btn" data-move-id="${id}" data-move-dir="1" aria-label="Aşağı taşı">↓</button>` : ''}
-                </div>
-              ` : ''}
+            <div class="card-menu-wrap">
+              <button class="icon-btn-plain" data-card-menu-btn="group:${g.id}" aria-label="Diğer seçenekler" style="width:36px;height:36px;min-width:36px;min-height:36px;">${ICONS.moreVert}</button>
+              <div class="card-menu-dropdown hidden" data-card-menu="group:${g.id}">
+                ${g.inviteCode ? `<button class="card-menu-item" data-menu-share="${g.id}">${ICONS.share}<span>Davet Bağlantısını Paylaş</span></button>` : ''}
+                <button class="card-menu-item" data-menu-edit-group="${g.id}">${ICONS.edit}<span>Grup Ayarları</span></button>
+                ${items.length > 1 && idx > 0 ? `<button class="card-menu-item" data-move-id="${id}" data-move-dir="-1"><span>↑ Yukarı Taşı</span></button>` : ''}
+                ${items.length > 1 && idx < items.length - 1 ? `<button class="card-menu-item" data-move-id="${id}" data-move-dir="1"><span>↓ Aşağı Taşı</span></button>` : ''}
+                <button class="card-menu-item is-danger" data-menu-del-group="${g.id}">${ICONS.trash}<span>Gruptan Çık</span></button>
+              </div>
             </div>
           </article>
         `;
@@ -525,7 +539,6 @@ function renderHome() {
         const p = item;
         const doneDates = getPersonalCompletedDates(p.id);
         const doneToday = doneDates.has(today);
-        const guide = buildGuideForPersonal(p, doneDates.size);
         const ringInner = doneToday
           ? `<span style="width:22px;height:22px;display:inline-flex;">${ICONS.check}</span>`
           : escapeHtml(String(p.targetAmount));
@@ -535,23 +548,25 @@ function renderHome() {
             <div class="tracker-body">
               <div class="tracker-head">
                 <h3 class="tracker-title">${escapeHtml(p.itemName)}</h3>
-                <span class="tracker-badge">Şahsi</span>
+                <span class="tracker-badge">Tek Kişilik</span>
               </div>
-              <p class="tracker-sub">${doneToday ? 'Okudum · ' : ''}Bugün ${escapeHtml(String(p.targetAmount))} ${escapeHtml(p.itemName)}</p>
+              <p class="tracker-sub">${doneToday ? 'Okudun · ' : ''}Günlük ${escapeHtml(String(p.targetAmount))} ${escapeHtml(p.itemName)}</p>
             </div>
-            <div class="tracker-actions">
-              ${guide ? `<button class="book-shortcut-btn" data-quick-read-personal="${p.id}" aria-label="Okumayı aç">${ICONS.book}</button>` : ''}
-              ${items.length > 1 ? `
-                <div class="reorder-arrows">
-                  ${idx > 0 ? `<button class="mini-arrow-btn" data-move-id="${id}" data-move-dir="-1" aria-label="Yukarı taşı">↑</button>` : ''}
-                  ${idx < items.length - 1 ? `<button class="mini-arrow-btn" data-move-id="${id}" data-move-dir="1" aria-label="Aşağı taşı">↓</button>` : ''}
-                </div>
-              ` : ''}
+            <div class="card-menu-wrap">
+              <button class="icon-btn-plain" data-card-menu-btn="personal:${p.id}" aria-label="Diğer seçenekler" style="width:36px;height:36px;min-width:36px;min-height:36px;">${ICONS.moreVert}</button>
+              <div class="card-menu-dropdown hidden" data-card-menu="personal:${p.id}">
+                ${items.length > 1 && idx > 0 ? `<button class="card-menu-item" data-move-id="${id}" data-move-dir="-1"><span>↑ Yukarı Taşı</span></button>` : ''}
+                ${items.length > 1 && idx < items.length - 1 ? `<button class="card-menu-item" data-move-id="${id}" data-move-dir="1"><span>↓ Aşağı Taşı</span></button>` : ''}
+                <button class="card-menu-item is-danger" data-menu-del-personal="${p.id}">${ICONS.trash}<span>Sil</span></button>
+              </div>
             </div>
           </article>
         `;
       }
     });
+    if (items.length > 1) {
+      listHtml += `<p class="reorder-hint">Sırayı değiştirmek için basılı tutup sürükle</p>`;
+    }
     listHtml += `</div>`;
   }
 
@@ -561,7 +576,6 @@ function renderHome() {
         <h1 class="app-title">Okudum</h1>
       </div>
       <div class="top-bar-actions">
-        <button class="icon-btn-plain" id="open-customizer-btn" aria-label="Görünüm Stüdyosu" title="Görünüm Stüdyosu">${ICONS.palette}</button>
         <button class="icon-btn-plain" id="open-settings-btn" aria-label="Ayarlar" title="Ayarlar">${ICONS.settings}</button>
       </div>
     </header>
@@ -569,56 +583,91 @@ function renderHome() {
     <button class="fab-btn" id="fab-add-btn" aria-label="Yeni takip ekle">${ICONS.plus}</button>
   `;
 
-  appRoot.querySelector('#open-customizer-btn')?.addEventListener('click', () => customizerCtrl.open());
   appRoot.querySelector('#open-settings-btn')?.addEventListener('click', () => openSettingsSheet());
   appRoot.querySelector('#fab-add-btn')?.addEventListener('click', () => openWizardSheet());
-  appRoot.querySelector('#quick-cevsen-btn')?.addEventListener('click', () => createGroupTracker(GROUP_PRESETS[0]));
-  appRoot.querySelector('#quick-quran-btn')?.addEventListener('click', () => createGroupTracker(GROUP_PRESETS[1]));
   appRoot.querySelector('#quick-custom-btn')?.addEventListener('click', () => openWizardSheet());
+
+  const closeAllMenus = () => {
+    appRoot.querySelectorAll('.card-menu-dropdown').forEach((m) => m.classList.add('hidden'));
+  };
+
+  appRoot.querySelectorAll('[data-card-menu-btn]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = btn.getAttribute('data-card-menu-btn');
+      const menu = appRoot.querySelector(`[data-card-menu="${key}"]`);
+      const wasHidden = menu?.classList.contains('hidden');
+      closeAllMenus();
+      if (menu && wasHidden) menu.classList.remove('hidden');
+    });
+  });
+
+  appRoot.addEventListener('click', closeAllMenus);
 
   appRoot.querySelectorAll('[data-open-id]').forEach((card) => {
     card.addEventListener('click', (e) => {
-      if (e.target.closest('button')) return;
+      if (e.target.closest('button') || e.target.closest('.card-menu-wrap')) return;
       openDetail(card.getAttribute('data-open-kind'), card.getAttribute('data-open-id'));
     });
   });
 
-  appRoot.querySelectorAll('[data-quick-read-group]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
+  appRoot.querySelectorAll('[data-menu-share]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      const g = state.data.groups.find((x) => x.id === btn.getAttribute('data-quick-read-group'));
+      closeAllMenus();
+      const g = state.data.groups.find((x) => x.id === btn.getAttribute('data-menu-share'));
       if (!g) return;
-      const guide = buildGuideForGroup(g, today, uid);
-      if (!guide) return;
-      readerCtrl.open({
-        guide,
-        isCompleted: getGroupCompletedUids(g, today).has(uid),
-        isDarkApp: resolveIsDark(state.customization),
-        onMarkCompleted: () => toggleGroupCompletion(g, today, true)
-      });
+      const shareUrl = `${window.location.origin}${window.location.pathname}?join=${g.inviteCode}`;
+      const msg = `${groupDisplayTitle(g)} okuma grubumuza katıl!\n\n${shareUrl}\n\nDavet Kodu: ${g.inviteCode}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: groupDisplayTitle(g), text: msg }); return; } catch (_) {}
+      }
+      try { await navigator.clipboard.writeText(msg); showToast(`Davet kodu kopyalandı: ${g.inviteCode}`); }
+      catch (_) { showToast(`Davet Kodu: ${g.inviteCode}`); }
     });
   });
 
-  appRoot.querySelectorAll('[data-quick-read-personal]').forEach((btn) => {
+  appRoot.querySelectorAll('[data-menu-edit-group]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const p = state.data.personalTrackers.find((x) => x.id === btn.getAttribute('data-quick-read-personal'));
-      if (!p) return;
-      const doneDates = getPersonalCompletedDates(p.id);
-      const guide = buildGuideForPersonal(p, doneDates.size);
-      if (!guide) return;
-      readerCtrl.open({
-        guide,
-        isCompleted: doneDates.has(today),
-        isDarkApp: resolveIsDark(state.customization),
-        onMarkCompleted: () => { if (!doneDates.has(today)) togglePersonalCompletion(p, today); }
-      });
+      closeAllMenus();
+      const g = state.data.groups.find((x) => x.id === btn.getAttribute('data-menu-edit-group'));
+      if (g) openGroupEditSheet(g);
+    });
+  });
+
+  appRoot.querySelectorAll('[data-menu-del-group]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      closeAllMenus();
+      const g = state.data.groups.find((x) => x.id === btn.getAttribute('data-menu-del-group'));
+      if (!g || !confirm(`"${groupDisplayTitle(g)}" grubundan ayrılmak istediğinize emin misiniz?`)) return;
+      state.data.groups = state.data.groups.filter((x) => x.id !== g.id);
+      persistLocal();
+      if (state.cloudUser) await firebaseBridge.deleteGroup(g.id);
+      showToast('Gruptan çıkıldı.');
+      renderApp();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-menu-del-personal]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      closeAllMenus();
+      const p = state.data.personalTrackers.find((x) => x.id === btn.getAttribute('data-menu-del-personal'));
+      if (!p || !confirm(`"${p.itemName}" takibini silmek istediğinize emin misiniz?`)) return;
+      state.data.personalTrackers = state.data.personalTrackers.filter((x) => x.id !== p.id);
+      persistLocal();
+      if (state.cloudUser) await firebaseBridge.deletePersonalTracker(p.id);
+      showToast('Takip silindi.');
+      renderApp();
     });
   });
 
   appRoot.querySelectorAll('[data-move-id]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
+      closeAllMenus();
       moveHomeItem(btn.getAttribute('data-move-id'), Number(btn.getAttribute('data-move-dir')));
     });
   });
@@ -687,8 +736,8 @@ function renderDayCell(iso, dayNum, inMonth, selectedIso, today, ratio, { isGrou
   let ringHtml = '';
   if (isGroup) {
     const isActiveDay = !startDateIso || iso >= startDateIso;
-    const showBase = isToday || isSelected || (!isFuture && isActiveDay) || clamped > 0.01;
-    const baseOpacity = isSelected ? 0.24 : (isFuture ? 0.20 : 0.34);
+    const showBase = isToday || (!isFuture && isActiveDay) || clamped > 0.01;
+    const baseOpacity = isSelected ? 0.24 : 0.34;
     ringHtml = `
       <span class="cal-day-ring">
         <svg viewBox="0 0 ${size} ${size}">
@@ -809,6 +858,7 @@ function renderGroupDetail(group) {
   const guide = buildGuideForGroup(group, selIso, uid);
   const isPast = selIso < today;
   const minimalRange = unit ? `${myRange} ${unit}` : myRange;
+  const isSinglePerson = totalSlots <= 1 && (group.memberUids?.length || 1) <= 1;
 
   // Build ordered slots 1..totalSlots
   const slotOwnerMap = new Map();
@@ -817,39 +867,56 @@ function renderGroupDetail(group) {
     if (!slotOwnerMap.has(effSlot)) slotOwnerMap.set(effSlot, mUid);
   });
 
-  let rosterHtml = '';
-  for (let slot = 1; slot <= totalSlots; slot++) {
-    const mUid = slotOwnerMap.get(slot) || null;
-    const isMe = mUid === uid;
-    const isDone = mUid ? doneUids.has(mUid) : false;
-    const isMissed = Boolean(mUid && !isDone && isPast);
-    const rawName = mUid
-      ? ((group.memberNames && group.memberNames[mUid]) || 'Okuyucu')
-      : `${slot}. Kişi`;
-    const displayName = isMe ? `${rawName} (Sen)` : rawName;
-    const slotRange = groupTargetTextForSlot(group, selIso, slot);
-
-    const badgeInner = isDone
-      ? `<span style="width:20px;height:20px;display:inline-flex;">${ICONS.check}</span>`
-      : (isMissed
-          ? `<span style="width:18px;height:18px;display:inline-flex;">${ICONS.close}</span>`
-          : String(slot));
-
-    rosterHtml += `
-      <div class="member-card ${isDone ? 'is-done' : (isMissed ? 'is-missed' : (!mUid ? 'is-empty' : ''))}">
-        <div class="member-slot-badge">${badgeInner}</div>
-        <div class="member-info">
-          <div class="member-name">${escapeHtml(displayName)}</div>
-          <div class="member-range">${escapeHtml(`${slotRange} ${unit}`)}</div>
+  let bodyHtml = '';
+  if (isSinglePerson) {
+    bodyHtml = `
+      <section class="personal-centerpiece">
+        <div class="open-book-emblem" style="opacity:${myDone ? '0.92' : '1'};">${ICONS.book}</div>
+        <div class="personal-target-row">
+          <span class="personal-target-num" style="font-size:24px;">${escapeHtml(minimalRange)}</span>
         </div>
-        ${mUid && totalSlots > 1 ? `
-          <div class="reorder-arrows">
-            ${slot > 1 ? `<button class="mini-arrow-btn" data-slot-uid="${mUid}" data-slot-dir="-1" aria-label="Sırayı yukarı al">↑</button>` : ''}
-            ${slot < totalSlots ? `<button class="mini-arrow-btn" data-slot-uid="${mUid}" data-slot-dir="1" aria-label="Sırayı aşağı al">↓</button>` : ''}
-          </div>
-        ` : ''}
-      </div>
+        ${isGroupFlexible(group) ? `<p class="personal-monthly-summary">Esnek · ${groupTargetDays(group)} gün</p>` : ''}
+        <button class="personal-guide-pill" id="single-share-invite-btn" style="height:44px;font-size:13px;">
+          <span style="width:16px;height:16px;display:inline-flex;">${ICONS.share}</span>
+          <span>Bağlantı paylaşarak kişi ekle</span>
+        </button>
+      </section>
     `;
+  } else {
+    let rosterHtml = '';
+    for (let slot = 1; slot <= totalSlots; slot++) {
+      const mUid = slotOwnerMap.get(slot) || null;
+      const isMe = mUid === uid;
+      const isDone = mUid ? doneUids.has(mUid) : false;
+      const isMissed = Boolean(mUid && !isDone && isPast);
+      const rawName = mUid
+        ? ((group.memberNames && group.memberNames[mUid]) || 'Okuyucu')
+        : `${slot}. Kişi`;
+      const displayName = isMe ? `${rawName} (Sen)` : rawName;
+      const slotRange = groupTargetTextForSlot(group, selIso, slot);
+      const statusText = !mUid ? 'Boş sıra' : (isDone ? 'Okudu' : (isPast ? 'Okumadı' : 'Bekleniyor'));
+
+      const badgeInner = isDone
+        ? `<span style="width:20px;height:20px;display:inline-flex;">${ICONS.check}</span>`
+        : (isMissed
+            ? `<span style="width:18px;height:18px;display:inline-flex;">${ICONS.close}</span>`
+            : String(slot));
+
+      rosterHtml += `
+        <div class="member-card ${isDone ? 'is-done' : (isMissed ? 'is-missed' : (!mUid ? 'is-empty' : ''))}">
+          <div class="member-slot-badge">${badgeInner}</div>
+          <div class="member-info">
+            <div class="member-name">${escapeHtml(displayName)}</div>
+            <div class="member-range">${escapeHtml(`Sıra ${slot} · ${slotRange} ${unit}`)}</div>
+          </div>
+          <span class="member-status-chip">${statusText}</span>
+          ${mUid && totalSlots > 1 ? `
+            <button class="drag-handle-btn" data-slot-cycle="${mUid}" aria-label="Sıra değiştir" title="Sırayı kaydır">${ICONS.dragHandle}</button>
+          ` : ''}
+        </div>
+      `;
+    }
+    bodyHtml = `<div class="content-stack" style="padding-top:12px;">${rosterHtml}</div>`;
   }
 
   appRoot.innerHTML = `
@@ -861,9 +928,14 @@ function renderGroupDetail(group) {
         </div>
       </div>
       <div class="top-bar-actions">
-        <button class="icon-btn-plain" id="group-share-btn" aria-label="Davet paylaş" title="Davet Bağlantısı">${ICONS.share}</button>
+        ${group.inviteCode ? `<button class="icon-btn-plain" id="group-share-btn" aria-label="Davet paylaş" title="Davet Bağlantısı">${ICONS.share}</button>` : ''}
         <button class="icon-btn-plain" id="group-edit-btn" aria-label="Grubu düzenle" title="Düzenle">${ICONS.edit}</button>
-        <button class="icon-btn-plain" id="group-delete-btn" aria-label="Grubu sil" title="Sil">${ICONS.trash}</button>
+        <div class="card-menu-wrap">
+          <button class="icon-btn-plain" id="group-more-btn" aria-label="Diğer seçenekler">${ICONS.moreVert}</button>
+          <div class="card-menu-dropdown hidden" id="group-more-menu">
+            <button class="card-menu-item is-danger" id="group-delete-btn">${ICONS.trash}<span>Gruptan Çık</span></button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -883,14 +955,12 @@ function renderGroupDetail(group) {
 
     ${renderCalendarCard((iso) => getGroupCompletedUids(group, iso).size / Math.max(1, totalSlots), { isGroup: true, startDateIso: group.startDateIso })}
 
-    <div class="content-stack" style="padding-top:12px;">
-      ${rosterHtml}
-    </div>
+    ${bodyHtml}
 
     <div class="bottom-action-bar">
       <div class="bottom-action-inner">
         <button class="okudum-cta-btn ${myDone ? 'is-done' : ''}" id="toggle-okudum-btn">
-          ${myDone ? `<span style="width:20px;height:20px;display:inline-flex;">${ICONS.check}</span><span>Okudum</span>` : 'Okudum'}
+          ${myDone ? `<span style="width:20px;height:20px;display:inline-flex;">${ICONS.check}</span><span>Okudun</span>` : 'Okudum'}
         </button>
       </div>
     </div>
@@ -898,6 +968,14 @@ function renderGroupDetail(group) {
 
   appRoot.querySelector('#detail-back-btn')?.addEventListener('click', openHome);
   wireCalendarEvents(group);
+
+  appRoot.querySelector('#group-more-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    appRoot.querySelector('#group-more-menu')?.classList.toggle('hidden');
+  });
+  appRoot.addEventListener('click', () => {
+    appRoot.querySelector('#group-more-menu')?.classList.add('hidden');
+  });
 
   appRoot.querySelector('#open-guide-btn')?.addEventListener('click', () => {
     if (!guide) return;
@@ -920,9 +998,9 @@ function renderGroupDetail(group) {
     }
   });
 
-  appRoot.querySelector('#group-share-btn')?.addEventListener('click', async () => {
+  const doShare = async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}?join=${group.inviteCode}`;
-    const msg = `${groupDisplayTitle(group)} okuma grubumuza katıl!\nDavet Kodu: ${group.inviteCode}\n${shareUrl}`;
+    const msg = `${groupDisplayTitle(group)} okuma grubumuza katıl!\n\n${shareUrl}\n\nDavet Kodu: ${group.inviteCode}`;
     if (navigator.share) {
       try { await navigator.share({ title: groupDisplayTitle(group), text: msg }); return; } catch (_) {}
     }
@@ -932,21 +1010,26 @@ function renderGroupDetail(group) {
     } catch (_) {
       showToast(`Davet Kodu: ${group.inviteCode}`);
     }
-  });
+  };
 
+  appRoot.querySelector('#group-share-btn')?.addEventListener('click', doShare);
+  appRoot.querySelector('#single-share-invite-btn')?.addEventListener('click', doShare);
   appRoot.querySelector('#group-edit-btn')?.addEventListener('click', () => openGroupEditSheet(group));
   appRoot.querySelector('#group-delete-btn')?.addEventListener('click', async () => {
-    if (!confirm(`"${groupDisplayTitle(group)}" grubunu silmek istediğinize emin misiniz?`)) return;
+    if (!confirm(`"${groupDisplayTitle(group)}" grubundan ayrılmak istediğinize emin misiniz?`)) return;
     state.data.groups = state.data.groups.filter((x) => x.id !== group.id);
     persistLocal();
     if (state.cloudUser) await firebaseBridge.deleteGroup(group.id);
-    showToast('Grup silindi.');
+    showToast('Gruptan çıkıldı.');
     openHome();
   });
 
-  appRoot.querySelectorAll('[data-slot-uid]').forEach((btn) => {
+  appRoot.querySelectorAll('[data-slot-cycle]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      swapGroupSlot(group, btn.getAttribute('data-slot-uid'), Number(btn.getAttribute('data-slot-dir')), selIso);
+      const mUid = btn.getAttribute('data-slot-cycle');
+      const curSlot = groupEffectiveSlotForUser(group, selIso, mUid);
+      const delta = curSlot < totalSlots ? 1 : -(totalSlots - 1);
+      swapGroupSlot(group, mUid, delta, selIso);
     });
   });
 }
@@ -1077,170 +1160,321 @@ function closeSheet() {
   sheetRoot.innerHTML = '';
 }
 
-function openWizardSheet(initialMode = 'choose') {
-  let mode = initialMode;
-  let flex = false;
+function openWizardSheet(initialMode = 'GROUP_TITLE') {
+  let currentStep = initialMode === 'join' ? 'JOIN_INVITE_LINK' : 'GROUP_TITLE';
+  const draft = {
+    title: '',
+    unitName: '',
+    totalParts: '100',
+    targetDays: '1',
+    participants: '10',
+    dailyQuota: '10',
+    inviteLink: ''
+  };
+
+  const stepMeta = () => {
+    switch (currentStep) {
+      case 'GROUP_TITLE': return [1, 5];
+      case 'UNIT_NAME': return [2, 5];
+      case 'TOTAL_PARTS': return [3, 5];
+      case 'CHOOSE_MODE': return [4, 5];
+      case 'FLEXIBLE_DAYS': return [5, 5];
+      case 'FIXED_PARTICIPANTS': return [5, 6];
+      case 'FIXED_DAILY_QUOTA': return [6, 6];
+      case 'JOIN_INVITE_LINK': return [2, 2];
+      default: return [1, 5];
+    }
+  };
+
+  const handleBack = () => {
+    switch (currentStep) {
+      case 'GROUP_TITLE': return closeSheet();
+      case 'UNIT_NAME': currentStep = 'GROUP_TITLE'; break;
+      case 'TOTAL_PARTS': currentStep = 'UNIT_NAME'; break;
+      case 'CHOOSE_MODE': currentStep = 'TOTAL_PARTS'; break;
+      case 'FLEXIBLE_DAYS': currentStep = 'CHOOSE_MODE'; break;
+      case 'FIXED_PARTICIPANTS': currentStep = 'CHOOSE_MODE'; break;
+      case 'FIXED_DAILY_QUOTA': currentStep = 'FIXED_PARTICIPANTS'; break;
+      case 'JOIN_INVITE_LINK': currentStep = 'GROUP_TITLE'; break;
+    }
+    draw();
+  };
 
   const draw = () => {
     sheetRoot.classList.remove('hidden');
-    let inner = '';
-    if (mode === 'choose') {
-      inner = `
-        <div class="sheet-header">
-          <h2>Yeni Takip</h2>
-          <button class="icon-btn" id="sheet-x">✕</button>
+    sheetRoot.onclick = null;
+    const [stepNum, totalSteps] = stepMeta();
+    const dotsHtml = Array.from({ length: totalSteps }, (_, idx) => {
+      const cls = idx === stepNum - 1 ? 'is-active' : (idx < stepNum - 1 ? 'is-done' : '');
+      return `<span class="wizard-dot ${cls}"></span>`;
+    }).join('');
+
+    let bodyHtml = '';
+
+    if (currentStep === 'GROUP_TITLE') {
+      const canNext = draft.title.trim().length > 0;
+      bodyHtml = `
+        <h2 class="wizard-question">Grubun başlığı ne olsun?</h2>
+        <div class="wizard-chip-row">
+          ${GROUP_PRESETS.map((p) => `
+            <button class="wizard-chip ${draft.title.trim().toLowerCase() === p.title.toLowerCase() ? 'is-selected' : ''}" data-preset-id="${p.id}">${escapeHtml(p.title)}</button>
+          `).join('')}
         </div>
-        <button class="choice-card" data-wiz="personal">
-          <div>
-            <div class="choice-title">Tek Kişilik Takip</div>
-            <div class="choice-desc">Kendi günlük okuma hedefini takip et</div>
-          </div>
-          <span>›</span>
-        </button>
-        <button class="choice-card" data-wiz="group">
-          <div>
-            <div class="choice-title">Toplu Takip</div>
-            <div class="choice-desc">Birden fazla kişiyle ortak okuma grubu kur</div>
-          </div>
-          <span>›</span>
-        </button>
-        <button class="choice-card" data-wiz="join">
-          <div>
-            <div class="choice-title">Davet Bağlantısı / Koduyla Katıl</div>
-            <div class="choice-desc">Canlı bir okuma grubuna katıl</div>
-          </div>
-          <span>›</span>
-        </button>
-        <div class="field-label" style="margin-top:4px;">HAZIR TAKİPLER</div>
-        <div style="display:flex;gap:8px;">
-          <button class="pill-btn pill-btn-soft" id="wiz-preset-cevsen" style="flex:1;">Cevşen (100 Bâb)</button>
-          <button class="pill-btn pill-btn-soft" id="wiz-preset-quran" style="flex:1;">Kur'an (30 Cüz)</button>
-        </div>
+        <input class="wizard-pill-input" id="wiz-input" maxlength="40" placeholder="Cevşen" value="${escapeHtml(draft.title)}" />
+        <button class="wizard-next-btn" id="wiz-next-btn" ${canNext ? '' : 'disabled'}>İleri</button>
+        <button class="wizard-join-pill" id="wiz-open-join">${ICONS.link}<span>Davet Bağlantısıyla Katıl</span></button>
       `;
-    } else if (mode === 'personal') {
-      inner = `
-        <div class="sheet-header">
-          <h2>Tek Kişilik Takip</h2>
-          <button class="icon-btn" id="sheet-x">✕</button>
+    } else if (currentStep === 'UNIT_NAME') {
+      const canNext = draft.unitName.trim().length > 0;
+      bodyHtml = `
+        <h2 class="wizard-question">Okunacak parçanın ismi nedir?</h2>
+        <div class="wizard-chip-row">
+          ${['Bâb', 'Cüz', 'Sayfa', 'Hizb', 'Bölüm'].map((u) => `
+            <button class="wizard-chip ${draft.unitName.trim().toLowerCase() === u.toLowerCase() ? 'is-selected' : ''}" data-unit-chip="${u}">${u}</button>
+          `).join('')}
         </div>
-        <div class="field-group">
-          <label class="field-label">Ne okunacak?</label>
-          <input class="text-input" id="wiz-p-item" placeholder="Örn: sayfa kitap, Bâb Cevşen, Cüz" />
-        </div>
-        <div class="field-group">
-          <label class="field-label">Günlük Hedef</label>
-          <input class="text-input" id="wiz-p-amount" type="number" min="1" value="25" />
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button class="pill-btn pill-btn-soft" id="wiz-back">Geri</button>
-          <button class="pill-btn pill-btn-primary" id="wiz-p-save" style="flex:1;">Takibi Oluştur</button>
-        </div>
+        <input class="wizard-pill-input" id="wiz-input" maxlength="32" placeholder="Bâb" value="${escapeHtml(draft.unitName)}" />
+        <button class="wizard-next-btn" id="wiz-next-btn" ${canNext ? '' : 'disabled'}>İleri</button>
       `;
-    } else if (mode === 'group') {
-      inner = `
-        <div class="sheet-header">
-          <h2>Toplu Takip</h2>
-          <button class="icon-btn" id="sheet-x">✕</button>
-        </div>
-        <div class="segment-row">
-          <button class="segment-btn ${!flex ? 'is-active' : ''}" id="wiz-fixed-btn">Sabit Mod</button>
-          <button class="segment-btn ${flex ? 'is-active' : ''}" id="wiz-flex-btn">Esnek Mod</button>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Grup Başlığı</label>
-          <input class="text-input" id="wiz-g-title" value="Cevşen" />
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="field-group">
-            <label class="field-label">Parça İsmi</label>
-            <input class="text-input" id="wiz-g-unit" value="Bâb" />
-          </div>
-          <div class="field-group">
-            <label class="field-label">Toplam Parça</label>
-            <input class="text-input" id="wiz-g-total" type="number" min="1" value="100" />
-          </div>
-        </div>
-        ${flex ? `
-          <div class="field-group">
-            <label class="field-label">Bitiş Süresi (Gün)</label>
-            <input class="text-input" id="wiz-g-days" type="number" min="1" value="10" />
-          </div>
-        ` : `
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field-group">
-              <label class="field-label">Kişi Sayısı</label>
-              <input class="text-input" id="wiz-g-count" type="number" min="1" value="10" />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Günlük Parça</label>
-              <input class="text-input" id="wiz-g-quota" type="number" min="1" value="10" />
-            </div>
-          </div>
-        `}
-        <div style="display:flex;gap:8px;">
-          <button class="pill-btn pill-btn-soft" id="wiz-back">Geri</button>
-          <button class="pill-btn pill-btn-primary" id="wiz-g-save" style="flex:1;">Grup Oluştur</button>
-        </div>
+    } else if (currentStep === 'TOTAL_PARTS') {
+      const n = parseInt(draft.totalParts, 10);
+      const canNext = Number.isFinite(n) && n >= 1 && n <= 100000;
+      bodyHtml = `
+        <h2 class="wizard-question">Okunacak şey toplam kaç parça?</h2>
+        <input class="wizard-pill-input" id="wiz-input" type="number" min="1" max="100000" placeholder="100" value="${escapeHtml(draft.totalParts)}" />
+        ${draft.unitName.trim() ? `<span class="wizard-helper-note">${escapeHtml(draft.unitName.trim())}</span>` : ''}
+        <button class="wizard-next-btn" id="wiz-next-btn" ${canNext ? '' : 'disabled'}>İleri</button>
       `;
-    } else if (mode === 'join') {
-      inner = `
-        <div class="sheet-header">
-          <h2>Gruba Katıl</h2>
-          <button class="icon-btn" id="sheet-x">✕</button>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Davet Kodu veya Bağlantısı</label>
-          <input class="text-input" id="wiz-join-input" placeholder="Örn: K7M4P2 veya davet linki" />
-        </div>
-        <p class="sheet-sub" style="margin-top:0;">Canlı gruplara katılmak için Ayarlar → Bulut Senkronizasyonu üzerinden Google ile giriş yapmış olmanız gerekir.</p>
-        <div style="display:flex;gap:8px;">
-          <button class="pill-btn pill-btn-soft" id="wiz-back">Geri</button>
-          <button class="pill-btn pill-btn-primary" id="wiz-join-submit" style="flex:1;">Katıl</button>
-        </div>
+    } else if (currentStep === 'CHOOSE_MODE') {
+      bodyHtml = `
+        <h2 class="wizard-question">Dağıtım nasıl olsun?</h2>
+        <button class="wizard-mode-card is-highlighted" id="wiz-mode-flex">
+          <span style="width:24px;height:24px;display:inline-flex;flex-shrink:0;margin-top:2px;">${ICONS.sparkles}</span>
+          <div>
+            <div style="font-size:16px;font-weight:700;margin-bottom:3px;">Esnek Mod</div>
+            <div style="font-size:13px;opacity:0.76;line-height:1.4;">Bitiş süresini seç; gruptaki kişi sayısına göre parça otomatik eşit bölünsün</div>
+          </div>
+        </button>
+        <button class="wizard-mode-card" id="wiz-mode-fixed">
+          <span style="width:24px;height:24px;display:inline-flex;flex-shrink:0;margin-top:2px;">${ICONS.tune}</span>
+          <div>
+            <div style="font-size:16px;font-weight:700;margin-bottom:3px;">Sabit Mod</div>
+            <div style="font-size:13px;opacity:0.76;line-height:1.4;">Kişi sayısı ve günlük parça sayısını kendin belirle</div>
+          </div>
+        </button>
+      `;
+    } else if (currentStep === 'FLEXIBLE_DAYS') {
+      const total = parseInt(draft.totalParts, 10) || 0;
+      const days = parseInt(draft.targetDays, 10) || 0;
+      const canSubmit = total >= 1 && days >= 1 && days <= 3650 && draft.title.trim().length > 0;
+      const unit = draft.unitName.trim() ? ` ${draft.unitName.trim()}` : '';
+      const per10 = total > 0 && days > 0 ? Math.max(1, Math.ceil(total / (days * 10))) : 0;
+      const per12 = total > 0 && days > 0 ? Math.max(1, Math.ceil(total / (days * 12))) : 0;
+      bodyHtml = `
+        <h2 class="wizard-question">Toplam kaç günde bitsin?</h2>
+        <input class="wizard-pill-input" id="wiz-input" type="number" min="1" max="3650" placeholder="1" value="${escapeHtml(draft.targetDays)}" />
+        <span class="wizard-helper-note">gün</span>
+        ${canSubmit ? `<div class="wizard-preview-badge">10 kişi: 1–${per10}${escapeHtml(unit)} · 12 kişi: 1–${per12}${escapeHtml(unit)}</div>` : ''}
+        <p class="wizard-helper-note">1 kişi varken otomatik Esnek Mod açılır; davet bağlantısıyla başkaları katıldıkça parçalar yeniden eşit bölünür.</p>
+        <button class="wizard-next-btn" id="wiz-submit-flex" ${canSubmit ? '' : 'disabled'}>Grup Oluştur</button>
+      `;
+    } else if (currentStep === 'FIXED_PARTICIPANTS') {
+      const count = parseInt(draft.participants, 10);
+      const canNext = Number.isFinite(count) && count >= 1 && count <= 500;
+      bodyHtml = `
+        <h2 class="wizard-question">Kaç kişi okuyacak?</h2>
+        <input class="wizard-pill-input" id="wiz-input" type="number" min="1" max="500" placeholder="10" value="${escapeHtml(draft.participants)}" />
+        <p class="wizard-helper-note">1 kişi varken otomatik Esnek Mod açılır; davet bağlantısıyla başkaları katıldıkça parçalar yeniden eşit bölünür.</p>
+        <button class="wizard-next-btn" id="wiz-next-btn" ${canNext ? '' : 'disabled'}>İleri</button>
+      `;
+    } else if (currentStep === 'FIXED_DAILY_QUOTA') {
+      const total = parseInt(draft.totalParts, 10) || 0;
+      const count = parseInt(draft.participants, 10) || 0;
+      const quota = parseInt(draft.dailyQuota, 10) || 0;
+      const canSubmit = total >= 1 && count >= 1 && quota >= 1 && draft.title.trim().length > 0;
+      const unit = draft.unitName.trim() ? ` ${draft.unitName.trim()}` : '';
+      const d1End = Math.min(total, quota);
+      const d2Start = (quota % total) + 1;
+      const d2End = Math.min(total, d2Start + quota - 1);
+      bodyHtml = `
+        <h2 class="wizard-question">Kişi başı günde kaç parça?</h2>
+        <input class="wizard-pill-input" id="wiz-input" type="number" min="1" max="100000" placeholder="10" value="${escapeHtml(draft.dailyQuota)}" />
+        ${draft.unitName.trim() ? `<span class="wizard-helper-note">${escapeHtml(draft.unitName.trim())}</span>` : ''}
+        ${canSubmit ? `<div class="wizard-preview-badge">Gün 1: 1–${d1End}${escapeHtml(unit)} · Gün 2: ${d2Start}–${d2End}${escapeHtml(unit)}</div>` : ''}
+        <p class="wizard-helper-note">Sıralamayı grup içinden kişiyi basılı tutup kaydırarak değiştirebilirsiniz.</p>
+        <button class="wizard-next-btn" id="wiz-submit-fixed" ${canSubmit ? '' : 'disabled'}>Grup Oluştur</button>
+      `;
+    } else if (currentStep === 'JOIN_INVITE_LINK') {
+      const canJoin = Boolean(extractInviteCode(draft.inviteLink));
+      bodyHtml = `
+        <h2 class="wizard-question">Davet bağlantısını yapıştırın</h2>
+        <input class="wizard-pill-input" id="wiz-input" placeholder="okudum://join/K7M4P2" value="${escapeHtml(draft.inviteLink)}" />
+        <p class="wizard-helper-note">Arkadaşınızın paylaştığı bağlantıyı doğrudan açabilir veya davet kodunu buraya yapıştırabilirsiniz.</p>
+        <button class="wizard-next-btn" id="wiz-join-submit" ${canJoin ? '' : 'disabled'}>Gruba Katıl</button>
       `;
     }
 
-    sheetRoot.innerHTML = `<div class="sheet-panel"><div class="sheet-handle"></div>${inner}</div>`;
-    sheetRoot.onclick = (e) => { if (e.target === sheetRoot) closeSheet(); };
-    sheetRoot.querySelector('#sheet-x')?.addEventListener('click', closeSheet);
-    sheetRoot.querySelector('#wiz-back')?.addEventListener('click', () => { mode = 'choose'; draw(); });
-    sheetRoot.querySelectorAll('[data-wiz]').forEach((b) => {
-      b.addEventListener('click', () => { mode = b.getAttribute('data-wiz'); draw(); });
-    });
-    sheetRoot.querySelector('#wiz-preset-cevsen')?.addEventListener('click', () => { closeSheet(); createGroupTracker(GROUP_PRESETS[0]); });
-    sheetRoot.querySelector('#wiz-preset-quran')?.addEventListener('click', () => { closeSheet(); createGroupTracker(GROUP_PRESETS[1]); });
-    sheetRoot.querySelector('#wiz-fixed-btn')?.addEventListener('click', () => { flex = false; draw(); });
-    sheetRoot.querySelector('#wiz-flex-btn')?.addEventListener('click', () => { flex = true; draw(); });
-    sheetRoot.querySelector('#wiz-p-save')?.addEventListener('click', () => {
-      const itemName = sheetRoot.querySelector('#wiz-p-item').value.trim();
-      const targetAmount = Number(sheetRoot.querySelector('#wiz-p-amount').value) || 1;
-      if (!itemName) return showToast('Lütfen okunacak şeyi yazın.');
-      closeSheet();
-      createPersonalTracker({ targetAmount, itemName });
-    });
-    sheetRoot.querySelector('#wiz-g-save')?.addEventListener('click', () => {
-      const title = sheetRoot.querySelector('#wiz-g-title').value.trim();
-      const unitName = sheetRoot.querySelector('#wiz-g-unit').value.trim() || 'Parça';
-      const totalParts = Number(sheetRoot.querySelector('#wiz-g-total').value) || 100;
-      const participantCount = flex ? 1 : (Number(sheetRoot.querySelector('#wiz-g-count')?.value) || 1);
-      const dailyQuota = flex ? 1 : (Number(sheetRoot.querySelector('#wiz-g-quota')?.value) || 1);
-      const targetDays = flex ? (Number(sheetRoot.querySelector('#wiz-g-days')?.value) || 1) : 1;
-      if (!title) return showToast('Lütfen grup başlığını yazın.');
-      closeSheet();
-      createGroupTracker({ title, unitName, totalParts, participantCount, dailyQuota, isFlexibleMode: flex, targetDays });
-    });
-    sheetRoot.querySelector('#wiz-join-submit')?.addEventListener('click', async () => {
-      const code = extractInviteCode(sheetRoot.querySelector('#wiz-join-input').value);
-      if (!code) return showToast('Geçerli bir davet kodu girin.');
-      try {
-        const gid = await firebaseBridge.joinGroupByCode(code);
+    sheetRoot.innerHTML = `
+      <div class="wizard-screen">
+        <div class="wizard-topbar">
+          <button class="icon-btn-plain" id="wiz-back-btn" aria-label="Geri">${ICONS.back}</button>
+          <div class="wizard-dots">${dotsHtml}</div>
+          <button class="wizard-cancel-btn" id="wiz-cancel-btn">Vazgeç</button>
+        </div>
+        <div class="wizard-body">
+          <div class="wizard-step-label">Adım ${stepNum} / ${totalSteps}</div>
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
+
+    sheetRoot.querySelector('#wiz-back-btn')?.addEventListener('click', handleBack);
+    sheetRoot.querySelector('#wiz-cancel-btn')?.addEventListener('click', closeSheet);
+
+    const inputEl = sheetRoot.querySelector('#wiz-input');
+    const nextBtn = sheetRoot.querySelector('#wiz-next-btn');
+
+    if (currentStep === 'GROUP_TITLE') {
+      inputEl?.addEventListener('input', (e) => {
+        draft.title = e.target.value;
+        if (nextBtn) nextBtn.disabled = !draft.title.trim();
+      });
+      sheetRoot.querySelectorAll('[data-preset-id]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = GROUP_PRESETS.find((x) => x.id === b.getAttribute('data-preset-id'));
+          if (!p) return;
+          draft.title = p.title;
+          draft.unitName = p.unitName;
+          draft.totalParts = String(p.totalParts);
+          draft.participants = String(p.participantCount);
+          draft.dailyQuota = String(p.dailyQuota);
+          draft.targetDays = String(p.targetDays || 1);
+          draw();
+        });
+      });
+      nextBtn?.addEventListener('click', () => {
+        if (!draft.title.trim()) return;
+        currentStep = 'UNIT_NAME';
+        draw();
+      });
+      sheetRoot.querySelector('#wiz-open-join')?.addEventListener('click', () => {
+        currentStep = 'JOIN_INVITE_LINK';
+        draw();
+      });
+    } else if (currentStep === 'UNIT_NAME') {
+      inputEl?.addEventListener('input', (e) => {
+        draft.unitName = e.target.value;
+        if (nextBtn) nextBtn.disabled = !draft.unitName.trim();
+      });
+      sheetRoot.querySelectorAll('[data-unit-chip]').forEach((b) => {
+        b.addEventListener('click', () => {
+          draft.unitName = b.getAttribute('data-unit-chip');
+          draw();
+        });
+      });
+      nextBtn?.addEventListener('click', () => {
+        if (!draft.unitName.trim()) return;
+        currentStep = 'TOTAL_PARTS';
+        draw();
+      });
+    } else if (currentStep === 'TOTAL_PARTS') {
+      inputEl?.addEventListener('input', (e) => {
+        draft.totalParts = e.target.value;
+        const n = parseInt(draft.totalParts, 10);
+        if (nextBtn) nextBtn.disabled = !(Number.isFinite(n) && n >= 1 && n <= 100000);
+      });
+      nextBtn?.addEventListener('click', () => {
+        currentStep = 'CHOOSE_MODE';
+        draw();
+      });
+    } else if (currentStep === 'CHOOSE_MODE') {
+      sheetRoot.querySelector('#wiz-mode-flex')?.addEventListener('click', () => {
+        currentStep = 'FLEXIBLE_DAYS';
+        draw();
+      });
+      sheetRoot.querySelector('#wiz-mode-fixed')?.addEventListener('click', () => {
+        currentStep = 'FIXED_PARTICIPANTS';
+        draw();
+      });
+    } else if (currentStep === 'FLEXIBLE_DAYS') {
+      inputEl?.addEventListener('input', (e) => {
+        draft.targetDays = e.target.value;
+        draw();
+      });
+      sheetRoot.querySelector('#wiz-submit-flex')?.addEventListener('click', () => {
+        const totalParts = Math.max(1, parseInt(draft.totalParts, 10) || 100);
+        const targetDays = Math.max(1, parseInt(draft.targetDays, 10) || 1);
+        const dailyQuota = Math.max(1, Math.ceil(totalParts / targetDays));
         closeSheet();
-        showToast('Gruba katıldınız!');
-        openDetail('group', gid);
-      } catch (err) {
-        showToast(err.message || 'Gruba katılınamadı.');
-      }
-    });
+        createGroupTracker({
+          title: draft.title.trim(),
+          unitName: draft.unitName.trim() || 'Parça',
+          totalParts,
+          participantCount: 1,
+          dailyQuota,
+          isFlexibleMode: true,
+          targetDays
+        });
+      });
+    } else if (currentStep === 'FIXED_PARTICIPANTS') {
+      inputEl?.addEventListener('input', (e) => {
+        draft.participants = e.target.value;
+        const n = parseInt(draft.participants, 10);
+        if (nextBtn) nextBtn.disabled = !(Number.isFinite(n) && n >= 1 && n <= 500);
+      });
+      nextBtn?.addEventListener('click', () => {
+        const count = parseInt(draft.participants, 10) || 1;
+        if (count === 1) {
+          currentStep = 'FLEXIBLE_DAYS';
+        } else {
+          const total = Math.max(1, parseInt(draft.totalParts, 10) || 100);
+          const curQ = parseInt(draft.dailyQuota, 10);
+          if (!curQ || curQ < 1 || curQ > total) {
+            draft.dailyQuota = String(Math.max(1, Math.floor(total / count)));
+          }
+          currentStep = 'FIXED_DAILY_QUOTA';
+        }
+        draw();
+      });
+    } else if (currentStep === 'FIXED_DAILY_QUOTA') {
+      inputEl?.addEventListener('input', (e) => {
+        draft.dailyQuota = e.target.value;
+        draw();
+      });
+      sheetRoot.querySelector('#wiz-submit-fixed')?.addEventListener('click', () => {
+        const totalParts = Math.max(1, parseInt(draft.totalParts, 10) || 100);
+        const participantCount = Math.max(1, parseInt(draft.participants, 10) || 1);
+        const dailyQuota = Math.max(1, parseInt(draft.dailyQuota, 10) || 1);
+        closeSheet();
+        createGroupTracker({
+          title: draft.title.trim(),
+          unitName: draft.unitName.trim() || 'Parça',
+          totalParts,
+          participantCount,
+          dailyQuota,
+          isFlexibleMode: participantCount <= 1,
+          targetDays: 1
+        });
+      });
+    } else if (currentStep === 'JOIN_INVITE_LINK') {
+      const joinBtn = sheetRoot.querySelector('#wiz-join-submit');
+      inputEl?.addEventListener('input', (e) => {
+        draft.inviteLink = e.target.value;
+        if (joinBtn) joinBtn.disabled = !extractInviteCode(draft.inviteLink);
+      });
+      joinBtn?.addEventListener('click', async () => {
+        const code = extractInviteCode(draft.inviteLink);
+        if (!code) return showToast('Geçerli bir davet kodu girin.');
+        try {
+          const gid = await firebaseBridge.joinGroupByCode(code);
+          closeSheet();
+          showToast('Gruba katıldınız!');
+          openDetail('group', gid);
+        } catch (err) {
+          showToast(err.message || 'Gruba katılınamadı.');
+        }
+      });
+    }
   };
   draw();
 }
@@ -1301,65 +1535,86 @@ function openSettingsSheet() {
   const draw = () => {
     const cfg = state.customization;
     const fbCfg = loadFirebaseConfig();
+    const isDark = document.body.classList.contains('theme-dark');
+    const selectedTone = cfg.secondaryTone || 'MINT';
+    const tones = [
+      { id: 'NONE', label: 'Kapalı', swatch: isDark ? '#F5F5F5' : '#141414', check: isDark ? '#141414' : '#FFFFFF' },
+      { id: 'ROSE', label: 'Gül', swatch: isDark ? '#2B1F24' : '#F3DCE5', check: isDark ? '#F8EAF0' : '#1C1317' },
+      { id: 'MINT', label: 'Nane', swatch: isDark ? '#1B2823' : '#DCEFE6', check: isDark ? '#E7F5EE' : '#111F19' },
+      { id: 'SKY', label: 'Gökyüzü', swatch: isDark ? '#1B2430' : '#DCE9F6', check: isDark ? '#E8F1FA' : '#121B26' }
+    ];
+    const gradPreview = isDark
+      ? 'linear-gradient(135deg, #162238, #0D1422, #121C2E)'
+      : 'linear-gradient(135deg, #FCE7F3, #FFFFFF, #FDF2F8)';
+
     sheetRoot.classList.remove('hidden');
     sheetRoot.innerHTML = `
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
-        <div class="sheet-header">
-          <h2>Ayarlar</h2>
-          <button class="icon-btn" id="sheet-x">✕</button>
+        <h2 style="margin:4px 0 20px;font-size:22px;font-weight:800;">Ayarlar</h2>
+
+        <div class="field-label" style="margin-bottom:12px;">GÖRÜNÜM</div>
+
+        <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Tema Modu</div>
+        <div class="settings-seg-track">
+          <button class="settings-seg-btn ${cfg.themeMode === 'SYSTEM' ? 'is-active' : ''}" data-theme-mode="SYSTEM">Sistem</button>
+          <button class="settings-seg-btn ${cfg.themeMode === 'LIGHT' ? 'is-active' : ''}" data-theme-mode="LIGHT">Açık</button>
+          <button class="settings-seg-btn ${cfg.themeMode === 'DARK' ? 'is-active' : ''}" data-theme-mode="DARK">Koyu</button>
         </div>
 
-        <div class="field-label">TEMA MODU</div>
-        <div class="segment-row">
-          <button class="segment-btn ${cfg.themeMode === 'SYSTEM' ? 'is-active' : ''}" data-theme-mode="SYSTEM">Sistem</button>
-          <button class="segment-btn ${cfg.themeMode === 'LIGHT' ? 'is-active' : ''}" data-theme-mode="LIGHT">Açık</button>
-          <button class="segment-btn ${cfg.themeMode === 'DARK' ? 'is-active' : ''}" data-theme-mode="DARK">Koyu</button>
+        <div style="font-size:14px;font-weight:700;margin:18px 0 2px;">Kutu Rengi</div>
+        <div style="font-size:12px;font-weight:500;color:var(--muted-text);margin-bottom:12px;">Kart ve sekme arkaplan tonunu seçin</div>
+        <div class="tone-grid">
+          ${tones.map((t) => {
+            const active = selectedTone === t.id;
+            return `
+              <button class="tone-tile ${active ? 'is-selected' : ''}" data-tone="${t.id}">
+                <span class="tone-swatch" style="background:${t.swatch};color:${t.check};">${active ? '✓' : ''}</span>
+                <span class="tone-label">${t.label}</span>
+              </button>
+            `;
+          }).join('')}
         </div>
 
-        <div class="toggle-row" id="set-grad-toggle">
-          <div>
-            <div class="choice-title">Gradyen Arkaplan</div>
-            <div class="choice-desc">Açıkta pembe, koyuda gece mavisi gradyen</div>
+        <div class="grad-pill-row" id="set-grad-toggle" role="switch" aria-checked="${cfg.gradientEnabled}">
+          <span class="grad-preview-dot" style="background:${gradPreview};"></span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:15px;font-weight:700;color:var(--on-card-primary);">Gradyen Arkaplan</div>
+            <div style="font-size:12px;color:var(--on-card-muted);">${cfg.gradientEnabled ? 'Açık · Yumuşak renk geçişi' : 'Kapalı · Düz arkaplan'}</div>
           </div>
           <div class="switch-track ${cfg.gradientEnabled ? 'is-on' : ''}"><div class="switch-thumb"></div></div>
         </div>
 
-        <button class="choice-card" id="set-open-studio">
-          <div>
-            <div class="choice-title">Canlı Görünüm Stüdyosu</div>
-            <div class="choice-desc">Renkler, kutu boyutları, köşeler ve takvim blur ayarı</div>
-          </div>
-          <span>›</span>
-        </button>
+        <div class="settings-divider"></div>
 
-        <div class="field-group">
-          <label class="field-label">OKUYUCU ADI (MİSAFİR MODU)</label>
-          <input class="text-input" id="set-display-name" value="${escapeHtml(state.data.displayName || 'Okuyucu')}" />
-        </div>
-
-        <div class="field-label">BULUT SENKRONİZASYONU (ANDROID İLE EŞLEŞTİRME)</div>
+        <div class="field-label" style="margin-bottom:10px;">HESAP</div>
         ${state.cloudUser ? `
-          <div class="toggle-row" style="cursor:default;">
-            <div>
-              <div class="choice-title">${escapeHtml(state.cloudUser.displayName || state.cloudUser.email)}</div>
-              <div class="choice-desc">Android uygulamasıyla canlı Firestore bağlı</div>
-            </div>
-            <button class="pill-btn pill-btn-danger" id="fb-signout-btn" style="min-height:36px;padding:0 12px;font-size:12px;">Çıkış</button>
+          <div class="account-name-pill">
+            <span>${escapeHtml(state.cloudUser.displayName || state.cloudUser.email || 'Okuyucu')}</span>
           </div>
+          <button class="account-signout-link" id="fb-signout-btn">Çıkış Yap</button>
         ` : `
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${fbCfg ? `<button class="pill-btn pill-btn-primary" id="fb-signin-btn" style="flex:1;">Google ile Giriş Yap</button>` : ''}
+          <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Misafir Modu</div>
+          <div style="font-size:12.5px;line-height:1.45;color:var(--muted-text);margin-bottom:14px;">
+            Google hesabınızla giriş yaparak tüm okumalarınızı ve gruplarınızı bulutta güvenle eşitleyebilirsiniz.
           </div>
+          ${fbCfg ? `<button class="pill-btn pill-btn-primary" id="fb-signin-btn">Google ile Giriş Yap</button>` : ''}
         `}
       </div>
     `;
 
     sheetRoot.onclick = (e) => { if (e.target === sheetRoot) closeSheet(); };
-    sheetRoot.querySelector('#sheet-x')?.addEventListener('click', closeSheet);
     sheetRoot.querySelectorAll('[data-theme-mode]').forEach((b) => {
       b.addEventListener('click', () => {
         state.customization.themeMode = b.getAttribute('data-theme-mode');
+        saveCustomization(state.customization);
+        applyCustomizationToDom(state.customization);
+        draw();
+      });
+    });
+    sheetRoot.querySelectorAll('[data-tone]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.customization.secondaryTone = b.getAttribute('data-tone');
         saveCustomization(state.customization);
         applyCustomizationToDom(state.customization);
         draw();
@@ -1371,15 +1626,6 @@ function openSettingsSheet() {
       applyCustomizationToDom(state.customization);
       draw();
     });
-    sheetRoot.querySelector('#set-open-studio')?.addEventListener('click', () => {
-      closeSheet();
-      customizerCtrl.open();
-    });
-    sheetRoot.querySelector('#set-display-name')?.addEventListener('change', (e) => {
-      state.data.displayName = e.target.value.trim() || 'Okuyucu';
-      persistLocal();
-      renderApp();
-    });
     sheetRoot.querySelector('#fb-signin-btn')?.addEventListener('click', async () => {
       try {
         const mode = await firebaseBridge.signInWithGoogle();
@@ -1389,8 +1635,8 @@ function openSettingsSheet() {
       }
     });
     sheetRoot.querySelector('#fb-signout-btn')?.addEventListener('click', async () => {
+      closeSheet();
       await firebaseBridge.signOut();
-      draw();
     });
   };
   draw();

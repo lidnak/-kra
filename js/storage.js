@@ -87,10 +87,9 @@ export function saveCustomization(cfg) {
 
 export function loadCevsenSettings(isDarkApp) {
   const defaults = {
-    script: 'HUSREV',
-    backgroundStyle: isDarkApp ? 'PAPER_NIGHT' : 'PAPER_PARCHMENT',
-    customBgColor: '#F6EAD7',
-    fontScale: 1.0,
+    backgroundStyle: isDarkApp ? 'SOLID_PURE_BLACK' : 'SOLID_WHITE',
+    customBgColor: isDarkApp ? '#000000' : '#FFFFFF',
+    fontScale: 1.20,
     showArabic: true,
     showTranslit: false,
     showMeaning: false
