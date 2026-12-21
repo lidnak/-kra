@@ -1,4 +1,4 @@
-const CACHE_NAME = 'okudum-web-v3';
+const CACHE_NAME = 'okudum-web-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,12 @@ const CORE_ASSETS = [
   './assets/data/cevsen_babs.json',
   './assets/fonts/outfit.ttf',
   './assets/fonts/plus_jakarta_sans.ttf',
+  './assets/fonts/amiri_quran.ttf',
+  './assets/fonts/amiri.ttf',
+  './assets/fonts/scheherazade_new.ttf',
+  './assets/fonts/aref_ruqaa.ttf',
+  './assets/fonts/lateef.ttf',
+  './assets/fonts/noto_naskh_arabic.ttf',
   './assets/textures/paper_parchment.jpg',
   './assets/textures/paper_ottoman.jpg',
   './assets/textures/paper_linen.jpg',

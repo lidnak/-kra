@@ -442,7 +442,6 @@ export function createDefaultCustomization() {
     gradientEnabled: true,
     blurLength: 6,
     blurStrength: 5,
-    calendarWeekdayGapDp: 8,
     light: {
       primaryBg: null,
       secondaryBg: '#FFEFEF',
@@ -453,7 +452,7 @@ export function createDefaultCustomization() {
       boxes: {
         header: { widthPercent: 100, heightScale: 100, cornerRadiusDp: 20, offsetY: 0, spacingDp: 10, bgColor: '#FFF2F2' },
         info: { widthPercent: 100, heightScale: 100, cornerRadiusDp: 20, offsetY: 0, spacingDp: 10, bgColor: '#FFF2F2' },
-        calendar: { widthPercent: 100, heightScale: 180, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#FFF2F2' },
+        calendar: { widthPercent: 100, heightScale: 62, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#FFF2F2' },
         groupCards: { widthPercent: 100, heightScale: 100, cornerRadiusDp: 48, offsetY: 0, spacingDp: 10, bgColor: '#FFF2F2' },
         memberCards: { widthPercent: 100, heightScale: 110, cornerRadiusDp: 48, offsetY: 0, spacingDp: 10, bgColor: '#FFF2F2' },
         action: { widthPercent: 100, heightScale: 100, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#FFF2F2' }
@@ -469,7 +468,7 @@ export function createDefaultCustomization() {
       boxes: {
         header: { widthPercent: 100, heightScale: 100, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#050728' },
         info: { widthPercent: 100, heightScale: 100, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#050728' },
-        calendar: { widthPercent: 100, heightScale: 180, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#050728' },
+        calendar: { widthPercent: 100, heightScale: 62, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#050728' },
         groupCards: { widthPercent: 100, heightScale: 110, cornerRadiusDp: 48, offsetY: 0, spacingDp: 10, bgColor: '#050728' },
         memberCards: { widthPercent: 100, heightScale: 110, cornerRadiusDp: 48, offsetY: 0, spacingDp: 10, bgColor: '#050728' },
         action: { widthPercent: 100, heightScale: 100, cornerRadiusDp: 32, offsetY: 0, spacingDp: 10, bgColor: '#050728' }

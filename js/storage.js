@@ -7,7 +7,7 @@ import { createDefaultCustomization, generateInviteCode, todayIso } from './pres
 const STORAGE_KEYS = {
   STATE: 'okudum_web_state_v1',
   CUSTOMIZATION: 'okudum_web_custom_v1',
-  CEVSEN_READER: 'okudum_web_cevsen_reader_v3',
+  CEVSEN_READER: 'okudum_web_cevsen_reader_v1',
   FIREBASE_CFG: 'okudum_web_firebase_cfg_v1'
 };
 
@@ -86,28 +86,19 @@ export function saveCustomization(cfg) {
 }
 
 export function loadCevsenSettings(isDarkApp) {
-  const defaultBg = isDarkApp ? 'SOLID_PURE_BLACK' : 'SOLID_WHITE';
-  const defaultCustomHex = isDarkApp ? '#000000' : '#FFFFFF';
   const defaults = {
-    script: 'COMPUTER',
-    backgroundStyle: defaultBg,
-    customBgColor: defaultCustomHex,
+    backgroundStyle: isDarkApp ? 'SOLID_PURE_BLACK' : 'SOLID_WHITE',
+    customBgColor: isDarkApp ? '#000000' : '#FFFFFF',
     fontScale: 1.20,
     showArabic: true,
     showTranslit: false,
-    showMeaning: false,
-    tevafukLayout: true
+    showMeaning: false
   };
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.CEVSEN_READER);
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
-    const modeBg = isDarkApp ? parsed.backgroundStyleDark : parsed.backgroundStyleLight;
-    const merged = {
-      ...defaults,
-      ...parsed,
-      backgroundStyle: modeBg || defaultBg
-    };
+    const merged = { ...defaults, ...parsed };
     if (!merged.showArabic && !merged.showTranslit && !merged.showMeaning) {
       merged.showArabic = true;
     }
@@ -117,20 +108,9 @@ export function loadCevsenSettings(isDarkApp) {
   }
 }
 
-export function saveCevsenSettings(settings, isDarkApp) {
+export function saveCevsenSettings(settings) {
   try {
-    const existingRaw = localStorage.getItem(STORAGE_KEYS.CEVSEN_READER);
-    const existing = existingRaw ? JSON.parse(existingRaw) : {};
-    const next = {
-      ...existing,
-      ...settings,
-      ...(typeof isDarkApp === 'boolean'
-        ? (isDarkApp
-            ? { backgroundStyleDark: settings.backgroundStyle }
-            : { backgroundStyleLight: settings.backgroundStyle })
-        : {})
-    };
-    localStorage.setItem(STORAGE_KEYS.CEVSEN_READER, JSON.stringify(next));
+    localStorage.setItem(STORAGE_KEYS.CEVSEN_READER, JSON.stringify(settings));
   } catch (_) {}
 }
 
@@ -160,9 +140,10 @@ export function saveFirebaseConfig(cfg) {
  * Optional real-time Firebase Web Sync Bridge (uses exact Android Firestore collections).
  */
 export class FirebaseSyncBridge {
-  constructor(onSyncUpdate, onAuthChanged) {
+  constructor(onSyncUpdate, onAuthChanged, onError) {
     this.onSyncUpdate = onSyncUpdate;
     this.onAuthChanged = onAuthChanged;
+    this.onError = onError;
     this.app = null;
     this.auth = null;
     this.db = null;
@@ -186,6 +167,10 @@ export class FirebaseSyncBridge {
       const existing = appMod.getApps().find((a) => a.name === 'okudum-web');
       this.app = existing || appMod.initializeApp(cfg, 'okudum-web');
       this.auth = authMod.getAuth(this.app);
+      try {
+        await authMod.setPersistence(this.auth, authMod.browserLocalPersistence);
+      } catch (_) {}
+
       const dbId = cfg.databaseId && cfg.databaseId !== '(default)' ? cfg.databaseId : undefined;
       this.db = dbId ? fsMod.getFirestore(this.app, dbId) : fsMod.getFirestore(this.app);
       this.enabled = true;
@@ -198,9 +183,16 @@ export class FirebaseSyncBridge {
         }
         this.onAuthChanged(user);
       });
+
+      authMod.getRedirectResult(this.auth).catch((err) => {
+        console.warn('Firebase redirect result error:', err);
+        this.onError?.(err);
+      });
+
       return true;
     } catch (err) {
       console.warn('Firebase Web init skipped:', err);
+      this.onError?.(err);
       return false;
     }
   }
@@ -212,13 +204,38 @@ export class FirebaseSyncBridge {
     this.dayUnsubs.clear();
   }
 
-  async signInWithGoogle() {
+  async signInWithGoogle({ useRedirect = false } = {}) {
     if (!this.enabled) {
       const ok = await this.init();
       if (!ok) throw new Error('Önce Firebase Web yapılandırmasını kaydedin.');
     }
     const provider = new this.mods.authMod.GoogleAuthProvider();
-    await this.mods.authMod.signInWithPopup(this.auth, provider);
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    const ua = navigator.userAgent || '';
+    const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const preferRedirect = useRedirect || isStandalone || /SamsungBrowser/i.test(ua);
+
+    if (preferRedirect) {
+      await this.mods.authMod.signInWithRedirect(this.auth, provider);
+      return 'redirect';
+    }
+
+    try {
+      await this.mods.authMod.signInWithPopup(this.auth, provider);
+      return 'popup';
+    } catch (err) {
+      const code = err?.code || '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/cancelled-popup-request' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        await this.mods.authMod.signInWithRedirect(this.auth, provider);
+        return 'redirect';
+      }
+      throw err;
+    }
   }
 
   async signOut() {
@@ -229,19 +246,23 @@ export class FirebaseSyncBridge {
 
   startListeners(uid) {
     const { collection, query, where, onSnapshot } = this.mods.fsMod;
+    const onErr = (err) => {
+      console.warn('Firestore sync error:', err);
+      this.onError?.(err);
+    };
 
     this.unsubs.push(
       onSnapshot(collection(this.db, 'users', uid, 'personalTrackers'), (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         this.onSyncUpdate({ type: 'personalTrackers', data: list });
-      })
+      }, onErr)
     );
 
     this.unsubs.push(
       onSnapshot(collection(this.db, 'users', uid, 'personalCompletions'), (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         this.onSyncUpdate({ type: 'personalCompletions', data: list });
-      })
+      }, onErr)
     );
 
     const gQuery = query(collection(this.db, 'groupTrackers'), where('memberUids', 'array-contains', uid));
@@ -249,7 +270,7 @@ export class FirebaseSyncBridge {
       onSnapshot(gQuery, (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         this.onSyncUpdate({ type: 'groups', data: list });
-      })
+      }, onErr)
     );
   }
 

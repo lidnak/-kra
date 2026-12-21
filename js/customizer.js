@@ -58,7 +58,9 @@ export function applyCustomizationToDom(cfg) {
   let spacing = 10;
   for (const def of BOX_DEFS) {
     const box = mode.boxes?.[def.key] || {};
-    if (box.bgColor) root.style.setProperty(`--box-${def.cssPrefix}-bg`, box.bgColor);
+    if (box.bgColor && def.key !== 'header') {
+      root.style.setProperty(`--box-${def.cssPrefix}-bg`, box.bgColor);
+    }
     if (box.cornerRadiusDp != null) root.style.setProperty(`--box-${def.cssPrefix}-radius`, `${box.cornerRadiusDp}px`);
     if (box.widthPercent != null) root.style.setProperty(`--box-${def.cssPrefix}-width`, `${box.widthPercent}%`);
     if (box.heightScale != null) root.style.setProperty(`--box-${def.cssPrefix}-scale`, `${(box.heightScale / 100).toFixed(2)}`);
@@ -66,14 +68,18 @@ export function applyCustomizationToDom(cfg) {
     if (def.key === 'groupCards' && box.spacingDp != null) spacing = box.spacingDp;
   }
 
+  root.style.removeProperty('--sheet-bg');
+  root.style.removeProperty('--on-card-chip');
+  root.style.removeProperty('--on-card-primary');
+  root.style.removeProperty('--on-card-muted');
+
   root.style.setProperty('--box-spacing', `${spacing}px`);
   root.style.setProperty('--blur-length', String(cfg.blurLength ?? 6));
   root.style.setProperty('--blur-strength', String(cfg.blurStrength ?? 5));
-  root.style.setProperty('--cal-weekday-gap', `${cfg.calendarWeekdayGapDp ?? 8}px`);
 
   const metaTheme = document.getElementById('meta-theme-color');
   if (metaTheme) {
-    metaTheme.setAttribute('content', mode.boxes?.header?.bgColor || mode.secondaryBg || (isDark ? '#050728' : '#FFF2F2'));
+    metaTheme.setAttribute('content', mode.primaryBg || (isDark ? '#000004' : '#FFF6F5'));
   }
 }
 
@@ -153,18 +159,12 @@ export class CustomizerStudioController {
         </div>
         <div class="slider-row">
           <div class="slider-head"><span>Kutu Boyu</span><span>%${box.heightScale}</span></div>
-          <input type="range" data-box-slider="heightScale" min="60" max="180" value="${box.heightScale}" />
+          <input type="range" data-box-slider="heightScale" min="60" max="160" value="${box.heightScale}" />
         </div>
         <div class="slider-row">
           <div class="slider-head"><span>Kenar Yuvarlaklığı</span><span>${box.cornerRadiusDp}dp</span></div>
           <input type="range" data-box-slider="cornerRadiusDp" min="8" max="48" value="${box.cornerRadiusDp}" />
         </div>
-        ${this.selectedBox === 'calendar' ? `
-        <div class="slider-row">
-          <div class="slider-head"><span>Harf-Sayı Aralığı</span><span>${cfg.calendarWeekdayGapDp ?? 8}dp</span></div>
-          <input type="range" id="cal-weekday-gap-slider" min="-2" max="26" value="${cfg.calendarWeekdayGapDp ?? 8}" />
-        </div>
-        ` : ''}
       `;
     } else if (this.activeTab === 'positions') {
       tabHtml = `
@@ -281,12 +281,6 @@ export class CustomizerStudioController {
       this.update((c) => { c.blurStrength = val; });
       const labelVal = e.target.previousElementSibling?.querySelector('span:last-child');
       if (labelVal) labelVal.textContent = String(val);
-    });
-    this.drawerRoot.querySelector('#cal-weekday-gap-slider')?.addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      this.update((c) => { c.calendarWeekdayGapDp = val; });
-      const labelVal = e.target.previousElementSibling?.querySelector('span:last-child');
-      if (labelVal) labelVal.textContent = `${val}dp`;
     });
   }
 }
