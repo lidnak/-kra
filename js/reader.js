@@ -194,20 +194,10 @@ export class ReadingGuideController {
         let innerHtml = '';
         if (bab) {
           if (this.settings.showArabic && bab.arabic?.length) {
-            const parts = bab.arabic.map((p) => p.trim()).filter(Boolean);
-            const allShort = parts.length >= 6 && parts.every((p) => p.length <= 22);
-            if (allShort) {
-              innerHtml += `
-                <div class="cevsen-arabic-grid" style="font-family:${scriptObj.family};font-size:${arabicSize}px;color:${ink};">
-                  ${parts.map((p) => `<span class="cevsen-grid-item">${escapeHtml(p)}</span>`).join('')}
-                </div>
-              `;
-            } else {
-              const joined = parts.map((p) => escapeHtml(p)).join(` <span style="opacity:0.35;margin:0 4px;">•</span> `);
-              innerHtml += `<div class="cevsen-arabic" style="font-family:${scriptObj.family};font-size:${arabicSize}px;line-height:${scriptObj.lineMul};color:${ink};">${joined}</div>`;
-            }
+            const joined = bab.arabic.map((p) => escapeHtml(p.trim())).filter(Boolean).join(` ${rosette} `);
+            innerHtml += `<div class="cevsen-arabic" style="font-family:${scriptObj.family};font-size:${arabicSize}px;line-height:${scriptObj.lineMul};color:${ink};">${joined}</div>`;
             if (bab.refrain?.arabic) {
-              innerHtml += `<div class="cevsen-arabic-refrain" style="font-family:${scriptObj.family};font-size:${refrainSize}px;color:${refCol};">${escapeHtml(bab.refrain.arabic.trim())} <span style="font-size:0.88em;">﴿${toArabicIndic(babNum)}﴾</span></div>`;
+              innerHtml += `<div class="cevsen-refrain-arabic" style="font-family:${scriptObj.family};font-size:${refrainSize}px;line-height:${scriptObj.lineMul};color:${refCol};">${escapeHtml(bab.refrain.arabic.trim())}${medallionHtml(babNum, rOut, effectiveBg, scriptObj.family)}</div>`;
             }
           }
           if (this.settings.showTranslit && bab.transliteration?.length) {
@@ -224,11 +214,17 @@ export class ReadingGuideController {
               innerHtml += `<div class="cevsen-refrain-tr" style="color:${refCol};opacity:0.88;">${escapeHtml(bab.refrain.meaning.trim())}</div>`;
             }
           }
+          innerHtml += tripleFlowerHtml(ink);
         }
 
         bodyHtml += `
-          <section class="cevsen-bab-section" data-bab="${babNum}">
-            <div class="cevsen-bab-title-clean">${babNum}. Bâb</div>
+          <section class="cevsen-bab-section ${checked ? 'is-checked' : ''}" data-bab="${babNum}">
+            <div class="cevsen-bab-head">
+              <span class="bab-pill" style="background:${btnBg};color:${ink};">${babNum}. Bâb</span>
+              <button class="bab-check-btn" data-toggle-bab="${babNum}" aria-label="${babNum}. Bâb okundu">
+                <span class="bab-check-circle" style="background:${btnBg};color:${ink};">${checked ? '✓' : babNum}</span>
+              </button>
+            </div>
             ${innerHtml}
           </section>
         `;

@@ -28,21 +28,6 @@ export function resolveIsDark(cfg) {
   return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-const TONE_PALETTES = {
-  light: {
-    NONE: { card: '#111111', sheet: '#FFFFFF', text: '#FFFFFF', muted: '#B6BEBA', chip: '#242424' },
-    ROSE: { card: '#FAD8D8', sheet: '#FFF2F2', text: '#101211', muted: '#5A625E', chip: '#FFFFFF' },
-    MINT: { card: '#D5F9D9', sheet: '#F1FFF2', text: '#101211', muted: '#5A625E', chip: '#FFFFFF' },
-    SKY:  { card: '#D5EAFC', sheet: '#F1F8FF', text: '#101211', muted: '#5A625E', chip: '#FFFFFF' }
-  },
-  dark: {
-    NONE: { card: '#FFFFFF', sheet: '#121212', text: '#101211', muted: '#565E5A', chip: '#EBEFED' },
-    ROSE: { card: '#311B1E', sheet: '#1D1113', text: '#F4F6F5', muted: '#9AA39E', chip: '#000000' },
-    MINT: { card: '#182F1F', sheet: '#111E15', text: '#F4F6F5', muted: '#9AA39E', chip: '#000000' },
-    SKY:  { card: '#172837', sheet: '#101A23', text: '#F4F6F5', muted: '#9AA39E', chip: '#000000' }
-  }
-};
-
 export function applyCustomizationToDom(cfg) {
   const isDark = resolveIsDark(cfg);
   const root = document.documentElement;
@@ -70,29 +55,15 @@ export function applyCustomizationToDom(cfg) {
     root.style.removeProperty('--completed-text');
   }
 
-  // Apply Android Kutu Rengi (secondaryTone) if user selected one in Settings
-  const toneKey = cfg.secondaryTone;
-  const tone = toneKey ? (isDark ? TONE_PALETTES.dark[toneKey] : TONE_PALETTES.light[toneKey]) : null;
-
   let spacing = 10;
   for (const def of BOX_DEFS) {
     const box = mode.boxes?.[def.key] || {};
-    const bgVal = tone && def.key !== 'header' ? tone.card : box.bgColor;
-    if (bgVal) root.style.setProperty(`--box-${def.cssPrefix}-bg`, bgVal);
+    if (box.bgColor) root.style.setProperty(`--box-${def.cssPrefix}-bg`, box.bgColor);
     if (box.cornerRadiusDp != null) root.style.setProperty(`--box-${def.cssPrefix}-radius`, `${box.cornerRadiusDp}px`);
     if (box.widthPercent != null) root.style.setProperty(`--box-${def.cssPrefix}-width`, `${box.widthPercent}%`);
     if (box.heightScale != null) root.style.setProperty(`--box-${def.cssPrefix}-scale`, `${(box.heightScale / 100).toFixed(2)}`);
     if (box.offsetY != null) root.style.setProperty(`--box-${def.cssPrefix}-offset`, `${box.offsetY}px`);
     if (def.key === 'groupCards' && box.spacingDp != null) spacing = box.spacingDp;
-  }
-
-  if (tone) {
-    root.style.setProperty('--card-bg', tone.card);
-    root.style.setProperty('--sheet-bg', tone.sheet);
-    root.style.setProperty('--on-card-chip', tone.chip);
-  } else {
-    root.style.removeProperty('--sheet-bg');
-    root.style.removeProperty('--on-card-chip');
   }
 
   root.style.setProperty('--box-spacing', `${spacing}px`);
