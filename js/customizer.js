@@ -72,7 +72,7 @@ export function applyCustomizationToDom(cfg) {
 
   const metaTheme = document.getElementById('meta-theme-color');
   if (metaTheme) {
-    metaTheme.setAttribute('content', mode.boxes?.header?.bgColor || mode.secondaryBg || (isDark ? '#050728' : '#FFF2F2'));
+    metaTheme.setAttribute('content', mode.primaryBg || (isDark ? '#000004' : '#FFF6F5'));
   }
 }
 

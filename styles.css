@@ -47,12 +47,13 @@
   --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  /* Light defaults matching user's exact Android defaults */
+  /* Light defaults matching Android ThemePreferencesRepository.DefaultLight */
   --canvas-bg: #FFFFFF;
   --canvas-gradient: linear-gradient(180deg, #FFF6F5 0%, #FFE2E0 24%, #FFA6A3 51%, #FFDAD7 77%, #FFF7F6 100%);
   --card-bg: #FFEFEF;
   --sheet-bg: #FFF2F2;
   --chip-bg: rgba(16, 18, 17, 0.06);
+  --on-card-chip: #FFFFFF;
   --primary-text: #101211;
   --muted-text: #5A625E;
   --button-accent: #000000;
@@ -63,12 +64,18 @@
   --missed-box: #FAD2D2;
   --missed-text: #7A1414;
   --missed-red: #D32F2F;
-  --ring-track: rgba(90, 98, 94, 0.34);
-  --border-subtle: rgba(16, 18, 17, 0.08);
-  --shadow-soft: 0 8px 28px rgba(16, 18, 17, 0.06);
+  --ring-track: rgba(16, 18, 17, 0.22);
+  --cal-ring-track: rgba(90, 98, 94, 0.36);
+  --cal-selected-bg: #FFFFFF;
+  --cal-selected-text: #141923;
+  --cal-selected-rim: rgba(0, 0, 0, 0.045);
+  --cal-border: rgba(0, 0, 0, 0.06);
+  --border-subtle: rgba(16, 18, 17, 0.06);
+  --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --book-ink: #171717;
 
   /* Per-box customizer variables */
-  --box-header-bg: #FFF2F2;
+  --box-header-bg: transparent;
   --box-header-radius: 20px;
   --box-header-width: 100%;
   --box-header-scale: 1;
@@ -83,7 +90,7 @@
   --box-calendar-bg: #FFF2F2;
   --box-calendar-radius: 32px;
   --box-calendar-width: 100%;
-  --box-calendar-scale: 0.62;
+  --box-calendar-scale: 1;
   --box-calendar-offset: 0px;
 
   --box-group-bg: #FFF2F2;
@@ -115,6 +122,7 @@ body.theme-dark {
   --card-bg: #05062A;
   --sheet-bg: #0C1035;
   --chip-bg: rgba(244, 246, 245, 0.10);
+  --on-card-chip: #000000;
   --primary-text: #F4F6F5;
   --muted-text: #9AA39E;
   --button-accent: #FFFFFF;
@@ -125,11 +133,17 @@ body.theme-dark {
   --missed-box: #561B1D;
   --missed-text: #FFDADA;
   --missed-red: #EF5350;
-  --ring-track: rgba(154, 163, 158, 0.35);
+  --ring-track: rgba(244, 246, 245, 0.24);
+  --cal-ring-track: rgba(154, 163, 158, 0.36);
+  --cal-selected-bg: #283058;
+  --cal-selected-text: #FFFFFF;
+  --cal-selected-rim: rgba(255, 255, 255, 0.16);
+  --cal-border: rgba(255, 255, 255, 0.11);
   --border-subtle: rgba(255, 255, 255, 0.10);
-  --shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.32);
+  --book-ink: #FFFFFF;
 
-  --box-header-bg: #050728;
+  --box-header-bg: transparent;
   --box-header-radius: 32px;
   --box-info-bg: #050728;
   --box-info-radius: 32px;
@@ -204,39 +218,35 @@ body.no-gradient .app-bg {
   padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
 }
 
-/* ==================== TOP BAR ==================== */
+/* ==================== TOP BAR (TRANSPARENT, DIRECTLY ON BACKGROUND) ==================== */
 .top-bar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 30;
-  padding: 14px 16px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.top-bar-card {
   width: var(--box-header-width);
   margin: 0 auto;
   transform: translateY(var(--box-header-offset));
-  background: color-mix(in srgb, var(--box-header-bg) 84%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--box-header-radius);
-  padding: 10px 14px;
+  padding: calc(12px * var(--box-header-scale)) 8px calc(8px * var(--box-header-scale)) 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  box-shadow: var(--shadow-soft);
+  gap: 8px;
+}
+
+.top-bar.is-detail {
+  padding: calc(6px * var(--box-header-scale)) 6px calc(4px * var(--box-header-scale)) 6px;
+}
+
+.top-bar.is-personal-detail {
+  padding: calc(6px * var(--box-header-scale)) 6px calc(4px * var(--box-header-scale)) 6px;
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
 }
 
 .top-bar-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   min-width: 0;
   flex: 1;
 }
@@ -248,29 +258,33 @@ body.no-gradient .app-bg {
 
 .app-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-body);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.app-subtitle {
-  margin: 1px 0 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.app-title.is-detail-group {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.app-title.is-detail-personal {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  text-align: center;
 }
 
 .top-bar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0;
   flex-shrink: 0;
 }
 
@@ -285,21 +299,40 @@ body.no-gradient .app-bg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 140ms ease, background 160ms ease;
+  transition: transform 140ms ease, background 160ms ease, opacity 140ms ease;
   flex-shrink: 0;
 }
 
-.icon-btn:hover {
-  background: color-mix(in srgb, var(--primary-text) 12%, transparent);
+.icon-btn-plain {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary-text);
+  opacity: 0.82;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms ease, background 160ms ease, opacity 140ms ease;
+  flex-shrink: 0;
 }
 
+.icon-btn-plain:hover {
+  background: color-mix(in srgb, var(--primary-text) 8%, transparent);
+  opacity: 1;
+}
+
+.icon-btn-plain:active,
 .icon-btn:active {
-  transform: scale(0.93);
+  transform: scale(0.92);
 }
 
-.icon-btn svg {
-  width: 20px;
-  height: 20px;
+.icon-btn svg,
+.icon-btn-plain svg {
+  width: 21px;
+  height: 21px;
 }
 
 /* ==================== MAIN LIST & CARDS ==================== */
@@ -315,14 +348,13 @@ body.no-gradient .app-bg {
   margin: 0 auto;
   transform: translateY(var(--box-group-offset));
   background: var(--box-group-bg);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: var(--box-group-radius);
-  padding: calc(16px * var(--box-group-scale)) 18px;
+  padding: calc(12px * var(--box-group-scale)) 10px calc(12px * var(--box-group-scale)) 14px;
   display: flex;
   align-items: center;
   gap: 14px;
-  box-shadow: var(--shadow-soft);
-  transition: transform 160ms ease, background 220ms ease, box-shadow 200ms ease;
+  transition: transform 160ms ease, background 220ms ease;
   cursor: pointer;
   position: relative;
 }
@@ -334,18 +366,21 @@ body.no-gradient .app-bg {
 .tracker-card.is-completed {
   background: var(--completed-box);
   color: var(--completed-text);
-  border-color: transparent;
 }
 
-.tracker-card.is-completed .tracker-sub,
+.tracker-card.is-completed .tracker-sub {
+  color: color-mix(in srgb, var(--completed-text) 84%, transparent);
+}
+
 .tracker-card.is-completed .tracker-badge {
-  color: color-mix(in srgb, var(--completed-text) 80%, transparent);
+  background: color-mix(in srgb, var(--completed-text) 14%, transparent);
+  color: var(--completed-text);
 }
 
 .ring-wrap {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -366,8 +401,12 @@ body.no-gradient .app-bg {
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
+}
+
+.ring-label.is-personal {
+  font-size: 15px;
 }
 
 .tracker-body {
@@ -375,37 +414,44 @@ body.no-gradient .app-bg {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .tracker-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
 }
 
 .tracker-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.2;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tracker-badge {
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 10px;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: var(--chip-bg);
+  background: var(--on-card-chip);
   color: var(--muted-text);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tracker-sub {
   margin: 0;
+  font-family: var(--font-body);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted-text);
   white-space: nowrap;
   overflow: hidden;
@@ -415,24 +461,36 @@ body.no-gradient .app-bg {
 .tracker-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   flex-shrink: 0;
 }
 
 .book-shortcut-btn {
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 16px;
-  background: var(--chip-bg);
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
   color: inherit;
+  opacity: 0.78;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 140ms ease;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.book-shortcut-btn:hover {
+  opacity: 1;
 }
 
 .book-shortcut-btn:active {
   transform: scale(0.92);
+}
+
+.book-shortcut-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .reorder-arrows {
@@ -442,16 +500,16 @@ body.no-gradient .app-bg {
 }
 
 .mini-arrow-btn {
-  width: 28px;
-  height: 22px;
-  border-radius: 8px;
-  background: var(--chip-bg);
+  width: 26px;
+  height: 20px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  opacity: 0.78;
+  opacity: 0.68;
 }
 
 .mini-arrow-btn:hover {
@@ -460,42 +518,45 @@ body.no-gradient .app-bg {
 
 /* ==================== EMPTY STATE ==================== */
 .empty-state {
-  margin: 48px 16px 24px;
-  padding: 34px 24px;
+  margin: 32px 16px 24px;
+  padding: 28px 24px;
   border-radius: 36px;
   background: var(--card-bg);
-  border: 1px solid var(--border-subtle);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  box-shadow: var(--shadow-soft);
+  gap: 10px;
 }
 
 .empty-icon {
-  width: 68px;
-  height: 68px;
-  border-radius: 22px;
-  background: var(--chip-bg);
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--book-ink);
+}
+
+.empty-icon svg {
+  width: 56px;
+  height: 56px;
 }
 
 .empty-state h2 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .empty-state p {
   margin: 0;
   font-size: 14px;
+  font-weight: 600;
   color: var(--muted-text);
-  line-height: 1.5;
-  max-width: 320px;
+  line-height: 1.45;
+  max-width: 300px;
 }
 
 .quick-preset-row {
@@ -503,7 +564,7 @@ body.no-gradient .app-bg {
   gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
 .pill-btn {
@@ -538,10 +599,91 @@ body.no-gradient .app-bg {
   color: var(--missed-text);
 }
 
+/* ==================== MINIMAL ASSIGNMENT STRIP (GROUP DETAIL ABOVE CALENDAR) ==================== */
+.assignment-strip {
+  width: var(--box-info-width);
+  margin: 2px auto 8px;
+  transform: translateY(var(--box-info-offset));
+  padding: 2px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assignment-pill {
+  height: calc(40px * var(--box-info-scale));
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--box-info-radius);
+  background: var(--box-info-bg);
+  color: var(--primary-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 220ms ease, color 220ms ease, transform 140ms ease;
+}
+
+.assignment-pill.is-done {
+  background: var(--completed-box);
+  color: var(--completed-text);
+}
+
+.assignment-pill-range {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.assignment-pill-dot {
+  opacity: 0.45;
+  font-weight: 700;
+}
+
+.assignment-pill-count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0.78;
+}
+
+.assignment-pill-count.has-progress {
+  color: var(--completed-ring);
+  opacity: 1;
+}
+
+.assignment-guide-btn {
+  height: calc(40px * var(--box-info-scale));
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--box-info-radius);
+  background: var(--box-info-bg);
+  color: var(--primary-text);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 140ms ease;
+}
+
+.assignment-guide-btn:active {
+  transform: scale(0.96);
+}
+
+.assignment-guide-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
 /* ==================== STICKY CALENDAR + PROGRESSIVE BLUR ==================== */
 .detail-sticky-zone {
   position: sticky;
-  top: 74px;
+  top: 8px;
   z-index: 20;
   padding: 0 16px;
 }
@@ -550,23 +692,29 @@ body.no-gradient .app-bg {
   position: relative;
   z-index: 3;
   width: var(--box-calendar-width);
+  max-width: 420px;
   margin: 0 auto;
   transform: translateY(var(--box-calendar-offset));
-  background: color-mix(in srgb, var(--box-calendar-bg) 88%, transparent);
+  background: color-mix(in srgb, var(--box-calendar-bg) 89%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--cal-border);
   border-radius: var(--box-calendar-radius);
-  padding: calc(14px * max(0.6, var(--box-calendar-scale))) 14px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+  padding: 4px 12px 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+body.theme-dark .calendar-card {
+  background: color-mix(in srgb, var(--box-calendar-bg) 87%, transparent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
 }
 
 /* Multi-layer progressive blur skirt under the calendar card */
 .progressive-blur-skirt {
   position: relative;
   z-index: 2;
-  height: calc(var(--blur-length) * 6px);
-  margin: -10px -16px calc(var(--blur-length) * -4.5px);
+  height: calc(var(--blur-length) * 5px);
+  margin: -8px -16px calc(var(--blur-length) * -3.5px);
   pointer-events: none;
   overflow: hidden;
 }
@@ -601,38 +749,68 @@ body.no-gradient .app-bg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  min-height: 40px;
+  margin-bottom: 2px;
 }
 
-.cal-month-label {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-}
-
-.cal-nav {
-  display: flex;
+.cal-nav-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  color: var(--muted-text);
+  font-size: 20px;
+  font-weight: 600;
+  transition: background 140ms ease, transform 120ms ease;
+}
+
+.cal-nav-arrow:active {
+  transform: scale(0.9);
+  background: var(--chip-bg);
+}
+
+.cal-month-btn {
+  flex: 1;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  color: var(--primary-text);
 }
 
 .cal-weekdays, .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+  gap: 4px;
   text-align: center;
+  padding: 0 4px;
+}
+
+.cal-weekdays {
+  margin-bottom: 6px;
 }
 
 .cal-weekdays span {
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 10.5px;
   font-weight: 700;
-  color: var(--muted-text);
-  padding-bottom: 4px;
+  color: color-mix(in srgb, var(--muted-text) 78%, transparent);
+}
+
+.cal-weekdays span.is-weekend {
+  color: var(--missed-red);
 }
 
 .cal-day-btn {
-  aspect-ratio: 1;
-  min-height: 40px;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -641,25 +819,48 @@ body.no-gradient .app-bg {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 13px;
-  transition: transform 120ms ease, background 140ms ease;
+  color: var(--muted-text);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, box-shadow 160ms ease;
 }
 
-.cal-day-btn.is-selected {
-  background: var(--button-accent);
-  color: var(--on-button-accent);
-}
-
-.cal-day-btn.is-today:not(.is-selected) {
-  box-shadow: inset 0 0 0 2px var(--primary-text);
+.cal-day-btn.is-future {
+  opacity: 0.52;
 }
 
 .cal-day-btn.is-outside {
-  opacity: 0.34;
+  opacity: 0.28;
+}
+
+.cal-day-btn.is-today,
+.cal-day-btn.has-progress {
+  color: var(--primary-text);
+}
+
+.cal-day-btn.is-full {
+  color: var(--completed-ring);
+}
+
+/* Android One UI elevated circular FAB selected day */
+.cal-day-btn.is-selected {
+  background: var(--cal-selected-bg);
+  color: var(--cal-selected-text);
+  border: 0.75px solid var(--cal-selected-rim);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+body.theme-dark .cal-day-btn.is-selected {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+.cal-day-btn.is-selected.is-full {
+  color: var(--completed-ring);
 }
 
 .cal-day-ring {
   position: absolute;
-  inset: 2px;
+  inset: 0;
   pointer-events: none;
 }
 
@@ -669,51 +870,134 @@ body.no-gradient .app-bg {
   transform: rotate(-90deg);
 }
 
-.cal-toggle-row {
-  display: flex;
-  justify-content: center;
-  margin-top: 8px;
-}
-
-.cal-toggle-pill {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted-text);
-  background: var(--chip-bg);
-  padding: 4px 14px;
-  border-radius: 999px;
-}
-
-/* ==================== DETAIL INFO & MEMBER CARDS ==================== */
-.info-card {
-  width: var(--box-info-width);
-  margin: 0 auto;
-  transform: translateY(var(--box-info-offset));
-  background: var(--box-info-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--box-info-radius);
-  padding: 16px 18px;
+.cal-missed-x {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: var(--shadow-soft);
+  justify-content: center;
+  color: var(--missed-red);
+  pointer-events: none;
 }
 
-.info-main h3 {
-  margin: 0;
+.cal-missed-x svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cal-drag-handle-btn {
+  width: 100%;
+  padding: 7px 0 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-drag-pill {
+  width: 34px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary-text) 24%, transparent);
+}
+
+/* ==================== PERSONAL DETAIL CENTERPIECE ==================== */
+.personal-centerpiece {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 24px 28px;
+  text-align: center;
+}
+
+.personal-centerpiece.has-missed {
+  justify-content: flex-start;
+  padding-top: 14px;
+}
+
+.open-book-emblem {
+  width: 136px;
+  height: 136px;
+  color: var(--book-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.open-book-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.personal-target-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.personal-target-num {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: -0.8px;
+  color: var(--primary-text);
 }
 
-.info-main p {
-  margin: 3px 0 0;
+.personal-target-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  color: color-mix(in srgb, var(--primary-text) 90%, transparent);
+}
+
+.personal-done-msg {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--primary-text);
+}
+
+.personal-monthly-summary {
+  margin: 6px 0 0;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 13px;
-  font-weight: 600;
+  letter-spacing: 0.4px;
   color: var(--muted-text);
 }
 
+.personal-guide-pill {
+  margin-top: 14px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--box-info-radius);
+  background: var(--box-info-bg);
+  color: var(--primary-text);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 140ms ease;
+}
+
+.personal-guide-pill:active {
+  transform: scale(0.96);
+}
+
+.personal-guide-pill svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ==================== DETAIL MEMBER CARDS ==================== */
 .section-kicker {
   margin: 8px 8px 2px;
   font-size: 11px;
@@ -731,40 +1015,52 @@ body.no-gradient .app-bg {
   margin: 0 auto;
   transform: translateY(var(--box-member-offset));
   background: var(--box-member-bg);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: var(--box-member-radius);
-  padding: calc(13px * var(--box-member-scale)) 18px;
+  padding: calc(13px * var(--box-member-scale)) 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: var(--shadow-soft);
-  transition: background 200ms ease, transform 140ms ease;
+  gap: 10px;
+  transition: background 240ms ease, transform 140ms ease;
 }
 
 .member-card.is-done {
   background: var(--completed-box);
   color: var(--completed-text);
-  border-color: transparent;
 }
 
 .member-card.is-missed {
   background: var(--missed-box);
   color: var(--missed-text);
-  border-color: transparent;
+}
+
+.member-card.is-empty {
+  opacity: 0.65;
 }
 
 .member-slot-badge {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--chip-bg);
+  background: var(--on-card-chip);
+  color: var(--primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
   flex-shrink: 0;
+}
+
+.member-card.is-done .member-slot-badge {
+  background: color-mix(in srgb, var(--completed-text) 16%, transparent);
+  color: var(--completed-text);
+}
+
+.member-card.is-missed .member-slot-badge {
+  background: color-mix(in srgb, var(--missed-text) 16%, transparent);
+  color: var(--missed-text);
 }
 
 .member-info {
@@ -773,7 +1069,8 @@ body.no-gradient .app-bg {
 }
 
 .member-name {
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 15px;
   display: flex;
   align-items: center;
@@ -781,37 +1078,34 @@ body.no-gradient .app-bg {
 }
 
 .member-range {
+  font-family: var(--font-body);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   opacity: 0.78;
   margin-top: 2px;
-}
-
-.member-status-pill {
-  font-size: 11.5px;
-  font-weight: 800;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  flex-shrink: 0;
 }
 
 /* ==================== FLOATING ACTION & BOTTOM CTA ==================== */
 .fab-btn {
   position: fixed;
   right: max(20px, calc(50vw - 260px));
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
-  width: 60px;
-  height: 60px;
-  border-radius: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
   background: var(--button-accent);
   color: var(--on-button-accent);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 150ms ease;
+}
+
+.fab-btn svg {
+  width: 26px;
+  height: 26px;
 }
 
 .fab-btn:active {
@@ -824,43 +1118,47 @@ body.no-gradient .app-bg {
   right: 0;
   bottom: 0;
   z-index: 35;
-  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
   display: flex;
   justify-content: center;
   pointer-events: none;
 }
 
 .bottom-action-inner {
-  width: 100%;
-  max-width: 528px;
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
   pointer-events: auto;
 }
 
 .okudum-cta-btn {
-  flex: 1;
-  min-height: 56px;
+  width: 224px;
+  height: calc(56px * var(--box-action-scale));
+  min-height: 50px;
   border-radius: var(--box-action-radius);
-  background: var(--button-accent);
+  background: color-mix(in srgb, var(--button-accent) 92%, transparent);
   color: var(--on-button-accent);
-  font-family: var(--font-display);
+  border: 1px solid var(--cal-border);
+  font-family: var(--font-body);
   font-size: 17px;
-  font-weight: 800;
-  display: flex;
+  font-weight: 700;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-  transition: transform 140ms ease, background 200ms ease;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 140ms ease, background 220ms ease, color 220ms ease;
 }
 
 .okudum-cta-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.95);
 }
 
 .okudum-cta-btn.is-done {
-  background: var(--completed-box);
+  background: color-mix(in srgb, var(--completed-box) 92%, transparent);
   color: var(--completed-text);
 }
 
@@ -1514,7 +1812,7 @@ body.theme-dark .toast-pill {
 /* Quran guide rows */
 .quran-row {
   background: var(--card-bg);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: 999px;
   padding: 13px 18px;
   display: flex;
@@ -1523,4 +1821,57 @@ body.theme-dark .toast-pill {
   gap: 12px;
   font-size: 14px;
   font-weight: 700;
+}
+
+/* ==================== FLYING OKUDUM RING & ARRIVAL RIPPLE ==================== */
+.okudum-flight-node {
+  position: fixed;
+  z-index: 200;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: left, top, width, height, transform;
+}
+
+.okudum-flight-node .flight-pill-text {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.okudum-flight-node .flight-day-text {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  opacity: 0;
+}
+
+.cal-day-btn.is-arrival-pulse {
+  animation: calArrivalSettle 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cal-day-btn.is-arrival-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--completed-ring);
+  animation: calArrivalRipple 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes calArrivalSettle {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.14); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes calArrivalRipple {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.42); opacity: 0; }
 }

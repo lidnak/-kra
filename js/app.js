@@ -67,14 +67,32 @@ function showToast(msg) {
 
 const ICONS = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
-  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
   palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none"><path d="M2.8 5.3H3.9V15.5C3.9 16.5 4.5 17 5.5 17C7.9 17 10.4 17.1 12 18.4C13.6 17.1 16.1 17 18.5 17C19.5 17 20.1 16.5 20.1 15.5V5.3H21.2C21.8 5.3 22.2 5.7 22.2 6.3V17.4C22.2 18 21.8 18.5 21.1 18.5H14.8C13.8 19.9 10.2 19.9 9.2 18.5H2.9C2.2 18.5 1.8 18 1.8 17.4V6.3C1.8 5.7 2.2 5.3 2.8 5.3Z" fill="currentColor" fill-opacity="0.36"/><path d="M5.9 3.2C8.7 3.3 11.45 4.7 11.45 7.1V16.9C10.1 15.8 7.8 15.6 5.9 15.6C5.2 15.6 4.9 15.2 4.9 14.5V4.2C4.9 3.5 5.3 3.2 5.9 3.2Z" fill="currentColor" fill-opacity="0.96"/><path d="M18.1 3.2C15.3 3.3 12.55 4.7 12.55 7.1V16.9C13.9 15.8 16.2 15.6 18.1 15.6C18.8 15.6 19.1 15.2 19.1 14.5V4.2C19.1 3.5 18.7 3.2 18.1 3.2Z" fill="currentColor" fill-opacity="0.96"/><path d="M14.7 15.8H16.1V22.2L15.4 21.45L14.7 22.2Z" fill="currentColor" fill-opacity="0.66"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
 };
+
+const WEEKDAY_INITIALS_TR = ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'];
+
+function formatTrackerDetailTitle(itemName) {
+  const trimmed = String(itemName || '').trim();
+  if (!trimmed) return 'Okuma Takibi';
+  const lower = trimmed.toLocaleLowerCase('tr-TR');
+  if (lower.endsWith('takibi') || lower.endsWith('takip')) {
+    return trimmed.charAt(0).toLocaleUpperCase('tr-TR') + trimmed.slice(1);
+  }
+  if (lower.includes('cevşen') || lower.includes('cevsen')) return 'Cevşen Takibi';
+  if (lower.includes("kur'an") || lower.includes('kuran') || lower.includes('cüz') || lower.includes('hizb')) return "Kur'an Takibi";
+  if (lower.includes('kitap')) return 'Kitap Takibi';
+  if (lower.includes('risale')) return 'Risale Takibi';
+  return `${trimmed.charAt(0).toLocaleUpperCase('tr-TR') + trimmed.slice(1)} Takibi`;
+}
 
 // ==================== APP STATE ====================
 const state = {
@@ -185,20 +203,128 @@ function moveHomeItem(id, delta) {
   renderApp();
 }
 
-function svgProgressRing(fraction, labelText, strokeColor = 'var(--completed-ring)', size = 60, strokeW = 5.5) {
+function svgProgressRing(fraction, labelHtml, { isGreenCard = false, isPersonal = false, size = 56, strokeW = 4.6 } = {}) {
   const r = (size - strokeW) / 2;
   const circ = 2 * Math.PI * r;
   const clamped = Math.min(1, Math.max(0, fraction));
   const dash = circ * (1 - clamped);
+  const trackColor = isGreenCard
+    ? 'color-mix(in srgb, var(--completed-text) 24%, transparent)'
+    : 'var(--ring-track)';
+  const strokeColor = isGreenCard ? 'var(--completed-text)' : 'var(--completed-ring)';
+  const textColor = isGreenCard
+    ? 'var(--completed-text)'
+    : (clamped > 0 && !isPersonal ? 'var(--completed-ring)' : 'var(--primary-text)');
   return `
     <div class="ring-wrap" style="width:${size}px;height:${size}px;">
       <svg viewBox="0 0 ${size} ${size}">
-        <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="${strokeW}" />
-        ${clamped > 0 ? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}" />` : ''}
+        <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${trackColor}" stroke-width="${strokeW}" />
+        ${clamped > 0.005 ? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}" />` : ''}
       </svg>
-      <span class="ring-label">${escapeHtml(labelText)}</span>
+      <span class="ring-label ${isPersonal ? 'is-personal' : ''}" style="color:${textColor};">${labelHtml}</span>
     </div>
   `;
+}
+
+/**
+ * Android-inspired Okudum pill-to-ring morph + curved Bezier flight onto the target calendar cell
+ * followed by a crisp arrival ripple pulse on the landed day node.
+ */
+function launchOkudumFlight(buttonEl, targetDateIso, { isGroup = false, onLanded }) {
+  const targetCell = appRoot.querySelector(`[data-cal-iso="${targetDateIso}"]`);
+  if (!buttonEl || !targetCell) {
+    onLanded();
+    return;
+  }
+
+  const startRect = buttonEl.getBoundingClientRect();
+  const endRect = targetCell.getBoundingClientRect();
+  const startX = startRect.left + startRect.width / 2;
+  const startY = startRect.top + startRect.height / 2;
+  const endX = endRect.left + endRect.width / 2;
+  const endY = endRect.top + endRect.height / 2;
+  const targetSize = Math.max(36, Math.min(44, endRect.width));
+  const dayNum = parseIsoDate(targetDateIso).getDate();
+
+  const styles = getComputedStyle(document.documentElement);
+  const accentColor = isGroup
+    ? styles.getPropertyValue('--completed-ring').trim() || '#53E182'
+    : styles.getPropertyValue('--button-accent').trim() || '#000000';
+  const onAccent = isGroup
+    ? styles.getPropertyValue('--completed-text').trim() || '#0B421F'
+    : styles.getPropertyValue('--on-button-accent').trim() || '#FFFFFF';
+
+  const flyer = document.createElement('div');
+  flyer.className = 'okudum-flight-node';
+  flyer.style.left = `${startX}px`;
+  flyer.style.top = `${startY}px`;
+  flyer.style.width = `${startRect.width}px`;
+  flyer.style.height = `${startRect.height}px`;
+  flyer.style.background = accentColor;
+  flyer.style.color = onAccent;
+  flyer.innerHTML = `<span class="flight-pill-text">Okudum</span><span class="flight-day-text" style="color:${accentColor};">${dayNum}</span>`;
+  document.body.appendChild(flyer);
+
+  buttonEl.style.opacity = '0';
+  buttonEl.style.pointerEvents = 'none';
+
+  const morphMs = 260;
+  const flightMs = 440;
+  const totalMs = morphMs + flightMs;
+  const t0 = performance.now();
+
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeFlight = (t) => 1 - Math.pow(1 - t, 2.4);
+
+  const tick = (now) => {
+    const elapsed = now - t0;
+    const morphT = Math.min(1, elapsed / morphMs);
+    const easedMorph = easeOutCubic(morphT);
+
+    const w = startRect.width + (targetSize - startRect.width) * easedMorph;
+    const h = startRect.height + (targetSize - startRect.height) * easedMorph;
+    flyer.style.width = `${w}px`;
+    flyer.style.height = `${h}px`;
+
+    // Hollow out pill into a thick ring as morph completes
+    const borderW = (h / 2) + (4.4 - h / 2) * easedMorph;
+    if (easedMorph > 0.12) {
+      flyer.style.background = 'transparent';
+      flyer.style.boxShadow = `inset 0 0 0 ${Math.max(4.4, borderW).toFixed(1)}px ${accentColor}`;
+    }
+
+    const pillTxt = flyer.querySelector('.flight-pill-text');
+    const dayTxt = flyer.querySelector('.flight-day-text');
+    if (pillTxt) pillTxt.style.opacity = String(Math.max(0, 1 - morphT * 2.6));
+    if (dayTxt) dayTxt.style.opacity = isGroup ? '0' : String(Math.max(0, (morphT - 0.45) / 0.55));
+
+    if (elapsed > morphMs * 0.72) {
+      const fT = Math.min(1, (elapsed - morphMs * 0.72) / flightMs);
+      const ef = easeFlight(fT);
+      const arcX = Math.sin(ef * Math.PI) * 18;
+      const curX = startX + (endX - startX) * ef + arcX;
+      const curY = startY + (endY - startY) * ef;
+      const lift = 1 + Math.sin(ef * Math.PI) * 0.12;
+      flyer.style.left = `${curX}px`;
+      flyer.style.top = `${curY}px`;
+      flyer.style.transform = `translate(-50%, -50%) scale(${lift.toFixed(3)})`;
+    }
+
+    if (elapsed < totalMs) {
+      requestAnimationFrame(tick);
+    } else {
+      flyer.remove();
+      onLanded();
+      requestAnimationFrame(() => {
+        const landed = appRoot.querySelector(`[data-cal-iso="${targetDateIso}"]`);
+        if (landed) {
+          landed.classList.add('is-arrival-pulse');
+          setTimeout(() => landed.classList.remove('is-arrival-pulse'), 520);
+        }
+      });
+    }
+  };
+  requestAnimationFrame(tick);
 }
 
 // ==================== MUTATIONS ====================
@@ -363,16 +489,20 @@ function renderHome() {
         const doneUids = getGroupCompletedUids(g, today);
         const totalSlots = groupEffectiveSlots(g);
         const myDone = doneUids.has(uid);
+        const allDone = doneUids.size >= totalSlots && totalSlots > 0;
+        const cardIsGreen = myDone || allDone;
         const rangeText = groupTargetTextForDate(g, today, uid);
         const unit = groupDisplayUnit(g);
         const guide = buildGuideForGroup(g, today, uid);
-        const badge = totalSlots <= 1 ? 'Tek Kişilik' : `${totalSlots} Kişi`;
-        const ringLabel = totalSlots <= 1 ? (myDone ? '✓' : '0/1') : `${doneUids.size}/${totalSlots}`;
-        const frac = totalSlots <= 1 ? (myDone ? 1 : 0) : (doneUids.size / totalSlots);
+        const badge = myDone
+          ? 'Okudum'
+          : (totalSlots <= 1 ? 'Tek Kişilik' : (isGroupFlexible(g) ? `${groupTargetDays(g)} Gün` : `${totalSlots} Kişi`));
+        const ringLabel = `${doneUids.size}/${totalSlots}`;
+        const frac = totalSlots > 0 ? (doneUids.size / totalSlots) : 0;
 
         listHtml += `
-          <article class="tracker-card ${myDone ? 'is-completed' : ''}" data-open-kind="group" data-open-id="${g.id}">
-            ${svgProgressRing(frac, ringLabel)}
+          <article class="tracker-card ${cardIsGreen ? 'is-completed' : ''}" data-open-kind="group" data-open-id="${g.id}">
+            ${svgProgressRing(frac, escapeHtml(ringLabel), { isGreenCard: cardIsGreen, size: 56, strokeW: 4.6 })}
             <div class="tracker-body">
               <div class="tracker-head">
                 <h3 class="tracker-title">${escapeHtml(groupDisplayTitle(g))}</h3>
@@ -396,15 +526,18 @@ function renderHome() {
         const doneDates = getPersonalCompletedDates(p.id);
         const doneToday = doneDates.has(today);
         const guide = buildGuideForPersonal(p, doneDates.size);
+        const ringInner = doneToday
+          ? `<span style="width:22px;height:22px;display:inline-flex;">${ICONS.check}</span>`
+          : escapeHtml(String(p.targetAmount));
         listHtml += `
           <article class="tracker-card ${doneToday ? 'is-completed' : ''}" data-open-kind="personal" data-open-id="${p.id}">
-            ${svgProgressRing(doneToday ? 1 : 0, doneToday ? '✓' : String(p.targetAmount))}
+            ${svgProgressRing(doneToday ? 1 : 0, ringInner, { isGreenCard: doneToday, isPersonal: true, size: 54, strokeW: 4.5 })}
             <div class="tracker-body">
               <div class="tracker-head">
                 <h3 class="tracker-title">${escapeHtml(p.itemName)}</h3>
-                <span class="tracker-badge">Tek Kişilik</span>
+                <span class="tracker-badge">Şahsi</span>
               </div>
-              <p class="tracker-sub">Günlük ${escapeHtml(String(p.targetAmount))} ${escapeHtml(p.itemName)}</p>
+              <p class="tracker-sub">${doneToday ? 'Okudum · ' : ''}Bugün ${escapeHtml(String(p.targetAmount))} ${escapeHtml(p.itemName)}</p>
             </div>
             <div class="tracker-actions">
               ${guide ? `<button class="book-shortcut-btn" data-quick-read-personal="${p.id}" aria-label="Okumayı aç">${ICONS.book}</button>` : ''}
@@ -424,17 +557,12 @@ function renderHome() {
 
   appRoot.innerHTML = `
     <header class="top-bar">
-      <div class="top-bar-card">
-        <div class="top-bar-left">
-          <div class="top-bar-title-group">
-            <h1 class="app-title">Okudum</h1>
-            <p class="app-subtitle">${state.cloudUser ? `Bulut Senkron · ${escapeHtml(currentDisplayName())}` : 'Cihaz içi kayıt · PWA Web'}</p>
-          </div>
-        </div>
-        <div class="top-bar-actions">
-          <button class="icon-btn" id="open-customizer-btn" aria-label="Görünüm Stüdyosu" title="Görünüm Stüdyosu">${ICONS.palette}</button>
-          <button class="icon-btn" id="open-settings-btn" aria-label="Ayarlar" title="Ayarlar">${ICONS.settings}</button>
-        </div>
+      <div class="top-bar-left">
+        <h1 class="app-title">Okudum</h1>
+      </div>
+      <div class="top-bar-actions">
+        <button class="icon-btn-plain" id="open-customizer-btn" aria-label="Görünüm Stüdyosu" title="Görünüm Stüdyosu">${ICONS.palette}</button>
+        <button class="icon-btn-plain" id="open-settings-btn" aria-label="Ayarlar" title="Ayarlar">${ICONS.settings}</button>
       </div>
     </header>
     ${listHtml}
@@ -496,7 +624,7 @@ function renderHome() {
   });
 }
 
-function renderCalendarCard(dayCompletionRatioFn) {
+function renderCalendarCard(dayCompletionRatioFn, { isGroup = true, startDateIso = null } = {}) {
   const sel = state.selectedDateIso;
   const today = todayIso();
   const cursor = state.calendarMonthCursor;
@@ -505,31 +633,32 @@ function renderCalendarCard(dayCompletionRatioFn) {
   let cellsHtml = '';
   if (state.calendarExpanded) {
     const cells = getMonthGridDates(cursor.getFullYear(), cursor.getMonth());
-    cellsHtml = cells.map(({ iso, day, inMonth }) => renderDayCell(iso, day, inMonth, sel, today, dayCompletionRatioFn(iso))).join('');
+    cellsHtml = cells.map(({ iso, day, inMonth }) =>
+      renderDayCell(iso, day, inMonth, sel, today, dayCompletionRatioFn(iso), { isGroup, startDateIso })
+    ).join('');
   } else {
     const week = getWeekDates(sel);
     cellsHtml = week.map((iso) => {
       const d = parseIsoDate(iso);
-      return renderDayCell(iso, d.getDate(), true, sel, today, dayCompletionRatioFn(iso));
+      return renderDayCell(iso, d.getDate(), true, sel, today, dayCompletionRatioFn(iso), { isGroup, startDateIso });
     }).join('');
   }
 
   return `
     <div class="detail-sticky-zone">
-      <div class="calendar-card">
+      <div class="calendar-card" id="cal-card-surface">
         <div class="cal-header">
-          <span class="cal-month-label">${monthLabel}</span>
-          <div class="cal-nav">
-            <button class="icon-btn" id="cal-prev-btn" style="width:36px;height:36px;min-width:36px;min-height:36px;" aria-label="Önceki">‹</button>
-            <button class="icon-btn" id="cal-today-btn" style="width:auto;padding:0 12px;height:36px;min-height:36px;border-radius:999px;font-size:12px;font-weight:700;">Bugün</button>
-            <button class="icon-btn" id="cal-next-btn" style="width:36px;height:36px;min-width:36px;min-height:36px;" aria-label="Sonraki">›</button>
-          </div>
+          <button class="cal-nav-arrow" id="cal-prev-btn" aria-label="Önceki">‹</button>
+          <button class="cal-month-btn" id="cal-toggle-header" aria-label="Takvimi aç/kapat">${monthLabel}</button>
+          <button class="cal-nav-arrow" id="cal-next-btn" aria-label="Sonraki">›</button>
         </div>
-        <div class="cal-weekdays">${WEEKDAYS_SHORT_TR.map((w) => `<span>${w}</span>`).join('')}</div>
+        <div class="cal-weekdays">
+          ${WEEKDAY_INITIALS_TR.map((w, i) => `<span class="${i >= 5 ? 'is-weekend' : ''}">${w}</span>`).join('')}
+        </div>
         <div class="cal-grid">${cellsHtml}</div>
-        <div class="cal-toggle-row">
-          <button class="cal-toggle-pill" id="cal-toggle-mode">${state.calendarExpanded ? 'Haftalık Görünüm ▲' : 'Aylık Görünüm ▼'}</button>
-        </div>
+        <button class="cal-drag-handle-btn" id="cal-toggle-mode" aria-label="Takvim görünümünü değiştir">
+          <span class="cal-drag-pill"></span>
+        </button>
       </div>
       <div class="progressive-blur-skirt" aria-hidden="true">
         <div class="progressive-blur-layer l1"></div>
@@ -540,22 +669,70 @@ function renderCalendarCard(dayCompletionRatioFn) {
   `;
 }
 
-function renderDayCell(iso, dayNum, inMonth, selectedIso, today, ratio) {
+function renderDayCell(iso, dayNum, inMonth, selectedIso, today, ratio, { isGroup = true, startDateIso = null } = {}) {
   const isSelected = iso === selectedIso;
   const isToday = iso === today;
-  const circ = 2 * Math.PI * 16;
-  const dash = circ * (1 - Math.min(1, Math.max(0, ratio)));
-  const ringStroke = isSelected ? 'var(--on-button-accent)' : 'var(--completed-ring)';
-  return `
-    <button class="cal-day-btn ${isSelected ? 'is-selected' : ''} ${isToday ? 'is-today' : ''} ${!inMonth ? 'is-outside' : ''}" data-cal-iso="${iso}">
-      ${ratio > 0 ? `
+  const isFuture = iso > today;
+  const isPast = iso < today;
+  const clamped = isFuture ? 0 : Math.min(1, Math.max(0, ratio));
+  const isFull = clamped >= 0.99;
+  const isMissedPersonal = !isGroup && isPast && !isFull && (!startDateIso || iso >= startDateIso);
+
+  const size = 38;
+  const strokeW = isGroup ? 4.4 : 4.0;
+  const r = (size - strokeW) / 2;
+  const circ = 2 * Math.PI * r;
+  const dash = circ * (1 - clamped);
+
+  let ringHtml = '';
+  if (isGroup) {
+    const isActiveDay = !startDateIso || iso >= startDateIso;
+    const showBase = isToday || isSelected || (!isFuture && isActiveDay) || clamped > 0.01;
+    const baseOpacity = isSelected ? 0.24 : (isFuture ? 0.20 : 0.34);
+    ringHtml = `
+      <span class="cal-day-ring">
+        <svg viewBox="0 0 ${size} ${size}">
+          ${showBase ? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--muted-text)" stroke-opacity="${baseOpacity}" stroke-width="${strokeW}" />` : ''}
+          ${clamped > 0.005 ? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--completed-ring)" stroke-width="${strokeW}" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}" />` : ''}
+        </svg>
+      </span>
+    `;
+  } else {
+    if (isFull) {
+      ringHtml = `
         <span class="cal-day-ring">
-          <svg viewBox="0 0 38 38">
-            <circle cx="19" cy="19" r="16" fill="none" stroke="${ringStroke}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}" />
+          <svg viewBox="0 0 ${size} ${size}">
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--primary-text)" stroke-width="${strokeW}" />
           </svg>
         </span>
-      ` : ''}
-      <span>${dayNum}</span>
+      `;
+    } else if (isMissedPersonal) {
+      ringHtml = `<span class="cal-missed-x">${ICONS.close}</span>`;
+    } else if (isToday) {
+      ringHtml = `
+        <span class="cal-day-ring">
+          <svg viewBox="0 0 ${size} ${size}">
+            <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--muted-text)" stroke-opacity="0.40" stroke-width="${strokeW}" />
+          </svg>
+        </span>
+      `;
+    }
+  }
+
+  const classes = [
+    'cal-day-btn',
+    isSelected ? 'is-selected' : '',
+    isToday ? 'is-today' : '',
+    isFuture ? 'is-future' : '',
+    !inMonth ? 'is-outside' : '',
+    clamped > 0.01 ? 'has-progress' : '',
+    isGroup && isFull ? 'is-full' : ''
+  ].filter(Boolean).join(' ');
+
+  return `
+    <button class="${classes}" data-cal-iso="${iso}">
+      ${ringHtml}
+      ${isMissedPersonal ? '' : `<span>${dayNum}</span>`}
     </button>
   `;
 }
@@ -581,16 +758,35 @@ function wireCalendarEvents(groupOrNull) {
     if (groupOrNull && state.cloudUser) firebaseBridge.observeGroupDay(groupOrNull.id, state.selectedDateIso);
     renderApp();
   });
-  appRoot.querySelector('#cal-today-btn')?.addEventListener('click', () => {
-    state.selectedDateIso = todayIso();
-    state.calendarMonthCursor = parseIsoDate(todayIso());
-    if (groupOrNull && state.cloudUser) firebaseBridge.observeGroupDay(groupOrNull.id, state.selectedDateIso);
-    renderApp();
-  });
-  appRoot.querySelector('#cal-toggle-mode')?.addEventListener('click', () => {
+  const toggleCal = () => {
     state.calendarExpanded = !state.calendarExpanded;
     renderApp();
-  });
+  };
+  appRoot.querySelector('#cal-toggle-mode')?.addEventListener('click', toggleCal);
+  appRoot.querySelector('#cal-toggle-header')?.addEventListener('click', toggleCal);
+
+  // Touch vertical swipe on calendar card to expand/collapse (matching Android drag gesture)
+  const calSurface = appRoot.querySelector('#cal-card-surface');
+  if (calSurface) {
+    let startY = null;
+    calSurface.addEventListener('touchstart', (e) => {
+      startY = e.touches[0]?.clientY ?? null;
+    }, { passive: true });
+    calSurface.addEventListener('touchend', (e) => {
+      if (startY == null) return;
+      const endY = e.changedTouches[0]?.clientY ?? startY;
+      const dy = endY - startY;
+      startY = null;
+      if (!state.calendarExpanded && dy > 28) {
+        state.calendarExpanded = true;
+        renderApp();
+      } else if (state.calendarExpanded && dy < -28) {
+        state.calendarExpanded = false;
+        renderApp();
+      }
+    }, { passive: true });
+  }
+
   appRoot.querySelectorAll('[data-cal-iso]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.selectedDateIso = btn.getAttribute('data-cal-iso');
@@ -612,6 +808,7 @@ function renderGroupDetail(group) {
   const unit = groupDisplayUnit(group);
   const guide = buildGuideForGroup(group, selIso, uid);
   const isPast = selIso < today;
+  const minimalRange = unit ? `${myRange} ${unit}` : myRange;
 
   // Build ordered slots 1..totalSlots
   const slotOwnerMap = new Map();
@@ -626,23 +823,25 @@ function renderGroupDetail(group) {
     const isMe = mUid === uid;
     const isDone = mUid ? doneUids.has(mUid) : false;
     const isMissed = Boolean(mUid && !isDone && isPast);
-    const name = mUid
+    const rawName = mUid
       ? ((group.memberNames && group.memberNames[mUid]) || 'Okuyucu')
       : `${slot}. Kişi`;
+    const displayName = isMe ? `${rawName} (Sen)` : rawName;
     const slotRange = groupTargetTextForSlot(group, selIso, slot);
-    const statusText = !mUid ? 'Boş sıra' : (isDone ? 'Okudu' : (isPast ? 'Okumadı' : 'Bekleniyor'));
+
+    const badgeInner = isDone
+      ? `<span style="width:20px;height:20px;display:inline-flex;">${ICONS.check}</span>`
+      : (isMissed
+          ? `<span style="width:18px;height:18px;display:inline-flex;">${ICONS.close}</span>`
+          : String(slot));
 
     rosterHtml += `
-      <div class="member-card ${isDone ? 'is-done' : (isMissed ? 'is-missed' : '')}">
-        <div class="member-slot-badge">${slot}</div>
+      <div class="member-card ${isDone ? 'is-done' : (isMissed ? 'is-missed' : (!mUid ? 'is-empty' : ''))}">
+        <div class="member-slot-badge">${badgeInner}</div>
         <div class="member-info">
-          <div class="member-name">
-            <span>${escapeHtml(name)}</span>
-            ${isMe ? '<span class="tracker-badge">Sen</span>' : ''}
-          </div>
+          <div class="member-name">${escapeHtml(displayName)}</div>
           <div class="member-range">${escapeHtml(`${slotRange} ${unit}`)}</div>
         </div>
-        <span class="member-status-pill">${statusText}</span>
         ${mUid && totalSlots > 1 ? `
           <div class="reorder-arrows">
             ${slot > 1 ? `<button class="mini-arrow-btn" data-slot-uid="${mUid}" data-slot-dir="-1" aria-label="Sırayı yukarı al">↑</button>` : ''}
@@ -654,49 +853,44 @@ function renderGroupDetail(group) {
   }
 
   appRoot.innerHTML = `
-    <header class="top-bar">
-      <div class="top-bar-card">
-        <div class="top-bar-left">
-          <button class="icon-btn" id="detail-back-btn" aria-label="Listeye dön">${ICONS.back}</button>
-          <div class="top-bar-title-group">
-            <h1 class="app-title" style="font-size:21px;">${escapeHtml(groupDisplayTitle(group))}</h1>
-            <p class="app-subtitle">${isGroupFlexible(group) ? `Esnek · ${groupTargetDays(group)} gün` : `${totalSlots} kişi · ${group.totalParts} ${unit}`}</p>
-          </div>
+    <header class="top-bar is-detail">
+      <div class="top-bar-left">
+        <button class="icon-btn-plain" id="detail-back-btn" aria-label="Listeye dön">${ICONS.back}</button>
+        <div class="top-bar-title-group">
+          <h1 class="app-title is-detail-group">${escapeHtml(groupDisplayTitle(group))}</h1>
         </div>
-        <div class="top-bar-actions">
-          <button class="icon-btn" id="group-share-btn" aria-label="Davet paylaş" title="Davet Bağlantısı">${ICONS.share}</button>
-          <button class="icon-btn" id="group-edit-btn" aria-label="Grubu düzenle" title="Düzenle">${ICONS.edit}</button>
-          <button class="icon-btn" id="group-delete-btn" aria-label="Grubu sil" title="Sil">${ICONS.trash}</button>
-        </div>
+      </div>
+      <div class="top-bar-actions">
+        <button class="icon-btn-plain" id="group-share-btn" aria-label="Davet paylaş" title="Davet Bağlantısı">${ICONS.share}</button>
+        <button class="icon-btn-plain" id="group-edit-btn" aria-label="Grubu düzenle" title="Düzenle">${ICONS.edit}</button>
+        <button class="icon-btn-plain" id="group-delete-btn" aria-label="Grubu sil" title="Sil">${ICONS.trash}</button>
       </div>
     </header>
 
-    ${renderCalendarCard((iso) => getGroupCompletedUids(group, iso).size / Math.max(1, totalSlots))}
-
-    <div class="content-stack" style="padding-top:14px;">
-      <section class="info-card">
-        <div class="info-main">
-          <h3>${escapeHtml(`${myRange} ${unit}`)}</h3>
-          <p>${formatFriendlyDate(selIso)} · ${doneUids.size} / ${totalSlots} kişi okudu</p>
-        </div>
-        ${guide ? `
-          <button class="pill-btn pill-btn-primary" id="open-guide-btn" style="min-height:44px;padding:0 16px;">
-            ${guide.kind === 'CEVSEN' ? 'Cevşen Oku' : "Kur'an Rehberi"}
-          </button>
-        ` : ''}
-      </section>
-
-      <div class="section-kicker">
-        <span>GRUP ÜYELERİ</span>
-        <span>Kod: ${escapeHtml(group.inviteCode || '—')}</span>
+    <div class="assignment-strip">
+      <div class="assignment-pill ${myDone ? 'is-done' : ''}">
+        <span class="assignment-pill-range">${escapeHtml(minimalRange)}</span>
+        <span class="assignment-pill-dot">·</span>
+        <span class="assignment-pill-count ${doneUids.size > 0 && !myDone ? 'has-progress' : ''}">${doneUids.size}/${totalSlots}</span>
       </div>
+      ${guide ? `
+        <button class="assignment-guide-btn" id="open-guide-btn">
+          ${ICONS.book}
+          <span>${guide.kind === 'CEVSEN' ? 'Cevşen Oku' : "Kur'an Rehberi"}</span>
+        </button>
+      ` : ''}
+    </div>
+
+    ${renderCalendarCard((iso) => getGroupCompletedUids(group, iso).size / Math.max(1, totalSlots), { isGroup: true, startDateIso: group.startDateIso })}
+
+    <div class="content-stack" style="padding-top:12px;">
       ${rosterHtml}
     </div>
 
     <div class="bottom-action-bar">
       <div class="bottom-action-inner">
         <button class="okudum-cta-btn ${myDone ? 'is-done' : ''}" id="toggle-okudum-btn">
-          ${myDone ? 'Okudun ✓ (Geri Al)' : 'Okudum'}
+          ${myDone ? `<span style="width:20px;height:20px;display:inline-flex;">${ICONS.check}</span><span>Okudum</span>` : 'Okudum'}
         </button>
       </div>
     </div>
@@ -715,8 +909,15 @@ function renderGroupDetail(group) {
     });
   });
 
-  appRoot.querySelector('#toggle-okudum-btn')?.addEventListener('click', () => {
-    toggleGroupCompletion(group, selIso);
+  appRoot.querySelector('#toggle-okudum-btn')?.addEventListener('click', (e) => {
+    if (myDone) {
+      toggleGroupCompletion(group, selIso, false);
+    } else {
+      launchOkudumFlight(e.currentTarget, selIso, {
+        isGroup: true,
+        onLanded: () => toggleGroupCompletion(group, selIso, true)
+      });
+    }
   });
 
   appRoot.querySelector('#group-share-btn')?.addEventListener('click', async () => {
@@ -756,8 +957,15 @@ function renderPersonalDetail(tracker) {
   const doneDates = getPersonalCompletedDates(tracker.id);
   const doneOnDate = doneDates.has(selIso);
   const guide = buildGuideForPersonal(tracker, doneDates.size);
+  const detailTitle = formatTrackerDetailTitle(tracker.itemName);
 
-  // Compute recent missed past days (up to 14 days back from yesterday, not before startDateIso)
+  // Count completed days in currently displayed month
+  const curYear = state.calendarMonthCursor.getFullYear();
+  const curMonth = String(state.calendarMonthCursor.getMonth() + 1).padStart(2, '0');
+  const monthPrefix = `${curYear}-${curMonth}-`;
+  const monthlyCount = [...doneDates].filter((d) => d.startsWith(monthPrefix)).length;
+
+  // Compute recent missed past days
   const missedDays = [];
   const startIso = tracker.startDateIso || today;
   for (let i = 1; i <= 14; i++) {
@@ -767,54 +975,57 @@ function renderPersonalDetail(tracker) {
   }
 
   appRoot.innerHTML = `
-    <header class="top-bar">
-      <div class="top-bar-card">
-        <div class="top-bar-left">
-          <button class="icon-btn" id="detail-back-btn" aria-label="Listeye dön">${ICONS.back}</button>
-          <div class="top-bar-title-group">
-            <h1 class="app-title" style="font-size:21px;">${escapeHtml(tracker.itemName)}</h1>
-            <p class="app-subtitle">Günlük ${tracker.targetAmount} ${escapeHtml(tracker.itemName)} · Toplam ${doneDates.size} gün</p>
-          </div>
-        </div>
-        <div class="top-bar-actions">
-          <button class="icon-btn" id="personal-delete-btn" aria-label="Takibi sil">${ICONS.trash}</button>
-        </div>
+    <header class="top-bar is-personal-detail">
+      <button class="icon-btn-plain" id="detail-back-btn" aria-label="Listeye dön">${ICONS.back}</button>
+      <h1 class="app-title is-detail-personal">${escapeHtml(detailTitle)}</h1>
+      <div class="top-bar-actions">
+        <button class="icon-btn-plain" id="personal-delete-btn" aria-label="Takibi sil">${ICONS.trash}</button>
       </div>
     </header>
 
-    ${renderCalendarCard((iso) => (doneDates.has(iso) ? 1 : 0))}
+    ${renderCalendarCard((iso) => (doneDates.has(iso) ? 1 : 0), { isGroup: false, startDateIso: startIso })}
 
-    <div class="content-stack" style="padding-top:14px;">
-      <section class="info-card">
-        <div class="info-main">
-          <h3>${tracker.targetAmount} ${escapeHtml(tracker.itemName)}</h3>
-          <p>${formatFriendlyDate(selIso)} · ${doneOnDate ? 'Tamamlandı ✓' : 'Henüz okunmadı'}</p>
+    <section class="personal-centerpiece ${missedDays.length ? 'has-missed' : ''}">
+      <div class="open-book-emblem" style="opacity:${doneOnDate ? '0.92' : '1'};">${ICONS.book}</div>
+
+      ${doneOnDate ? `
+        <p class="personal-done-msg">Bugün ${escapeHtml(String(tracker.targetAmount))} ${escapeHtml(tracker.itemName)} okudun</p>
+      ` : `
+        <div class="personal-target-row">
+          <span class="personal-target-num">${escapeHtml(String(tracker.targetAmount))}</span>
+          <span class="personal-target-name">${escapeHtml(tracker.itemName)}</span>
         </div>
-        ${guide ? `
-          <button class="pill-btn pill-btn-primary" id="open-guide-btn" style="min-height:44px;padding:0 16px;">
-            ${guide.kind === 'CEVSEN' ? 'Cevşen Oku' : "Kur'an Rehberi"}
-          </button>
-        ` : ''}
-      </section>
+      `}
+
+      ${monthlyCount > 0 ? `<p class="personal-monthly-summary">Bu ay ${monthlyCount} gün okudun</p>` : ''}
+
+      ${guide ? `
+        <button class="personal-guide-pill" id="open-guide-btn">
+          ${ICONS.book}
+          <span>${guide.kind === 'CEVSEN' ? 'Cevşen Oku' : "Kur'an Rehberi"} · ${escapeHtml(guide.headline)}</span>
+        </button>
+      ` : ''}
 
       ${missedDays.length ? `
-        <div class="section-kicker">OKUNMAYAN GÜNLER</div>
-        ${missedDays.map((dIso) => `
-          <div class="member-card is-missed">
-            <div class="member-info">
-              <div class="member-name">${formatFriendlyDate(dIso)}</div>
-              <div class="member-range">${tracker.targetAmount} ${escapeHtml(tracker.itemName)}</div>
+        <div class="content-stack" style="width:100%;padding:16px 0 0;">
+          <div class="section-kicker">OKUNMAYAN GÜNLER</div>
+          ${missedDays.map((dIso) => `
+            <div class="member-card is-missed">
+              <div class="member-info" style="text-align:left;">
+                <div class="member-name">${formatFriendlyDate(dIso)}</div>
+                <div class="member-range">${escapeHtml(String(tracker.targetAmount))} ${escapeHtml(tracker.itemName)}</div>
+              </div>
+              <button class="pill-btn pill-btn-primary" data-mark-missed="${dIso}" style="min-height:38px;padding:0 14px;font-size:12px;">Okudum</button>
             </div>
-            <button class="pill-btn pill-btn-primary" data-mark-missed="${dIso}" style="min-height:38px;padding:0 14px;font-size:12px;">Okudum</button>
-          </div>
-        `).join('')}
+          `).join('')}
+        </div>
       ` : ''}
-    </div>
+    </section>
 
     <div class="bottom-action-bar">
       <div class="bottom-action-inner">
         <button class="okudum-cta-btn ${doneOnDate ? 'is-done' : ''}" id="toggle-okudum-btn">
-          ${doneOnDate ? 'Okudun ✓ (Geri Al)' : 'Okudum'}
+          ${doneOnDate ? `<span style="width:20px;height:20px;display:inline-flex;">${ICONS.check}</span><span>Okudum</span>` : 'Okudum'}
         </button>
       </div>
     </div>
@@ -833,8 +1044,15 @@ function renderPersonalDetail(tracker) {
     });
   });
 
-  appRoot.querySelector('#toggle-okudum-btn')?.addEventListener('click', () => {
-    togglePersonalCompletion(tracker, selIso);
+  appRoot.querySelector('#toggle-okudum-btn')?.addEventListener('click', (e) => {
+    if (doneOnDate) {
+      togglePersonalCompletion(tracker, selIso);
+    } else {
+      launchOkudumFlight(e.currentTarget, selIso, {
+        isGroup: false,
+        onLanded: () => togglePersonalCompletion(tracker, selIso)
+      });
+    }
   });
 
   appRoot.querySelectorAll('[data-mark-missed]').forEach((btn) => {
